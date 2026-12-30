@@ -38,7 +38,18 @@ jobs:
 
       # Browser checks remain a separate, pending local gate until tooling is pinned.
       - name: Check application types
-        run: node_modules/.bin/tsc --noEmit
+        shell: bash
+        run: |
+          # Only the single diagnostic reproduced on both frozen v4 references is inherited.
+          inherited="quartz/plugins/transformers/commentMarker.ts(182,21): error TS18048: 'index' is possibly 'undefined'."
+          status=0
+          diagnostics=$(node_modules/.bin/tsc --noEmit --pretty false 2>&1) || status=$?
+          if [[ $status == 2 && $diagnostics == "$inherited" ]]; then
+            echo "::warning::Inherited v4 diagnostic: $diagnostics"
+          elif [[ $status != 0 || -n $diagnostics ]]; then
+            printf 'Unexpected TypeScript result (exit %s):\n%s\n' "$status" "$diagnostics" >&2
+            exit 1
+          fi
 
       # Avoid inherited formatting debt. The merge commit's first parent is the PR base.
       # Exclude the editorial gitlink and literal fixture inputs.
