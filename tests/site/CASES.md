@@ -12,11 +12,11 @@ before each build. Never combine one row's code with another's content and call 
 reference. LIVE means a local reconstruction of the recorded deployment, not a request
 to the public site.
 
-| Label | Software | Editorial input | Use |
-| --- | --- | --- | --- |
-| V4 | `b515f52d` | `1eca7452` | Development baseline. Audit counted 24 eligible Markdown inputs, not 24 generated routes. |
-| LIVE | `be46ac80` | `fb20e395` | Last observed Pages release. Audit saw 21 index entries including index and tag notes. |
-| HIST | `d3db5936` | `1d340ac0` | Enabled See links placement and interactions only. Not the current layout, a performance baseline or a requirement to restore analytics. |
+| Label | Software   | Editorial input                  | Use                                                                                                                                                                                                                            |
+| ----- | ---------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| V4    | `b515f52d` | `1eca7452`                       | Development baseline. Audit counted 24 eligible Markdown inputs, not 24 generated routes.                                                                                                                                      |
+| LIVE  | `be46ac80` | `fb20e395`                       | Last observed Pages release. Audit saw 21 index entries including index and tag notes.                                                                                                                                         |
+| HIST  | `d3db5936` | Synthetic fixtures at `e9b48262` | This interaction probe uses the enabled See links layout with synthetic content. Original gitlink `1d340ac0` is provenance only, not an input to this build. Not a performance baseline or a requirement to restore analytics. |
 
 Resolve and record full SHAs. The audited V4/LIVE trees differed only at the gitlink.
 Compare their source-derived manifests, including the added
@@ -175,16 +175,16 @@ that the base synthetic fixture contains it.
   explicit unavailability and preserved saves. Capture response source and eviction
   order. Exercise each Plant row separately on A with D already saved.
 
-| P0 case | Fault or action | Required outcome; retain storage, events, UI and cache timeline |
-| --- | --- | --- |
-| PL-01 | Cancel confirmation | No save, membership change or cache request. |
-| PL-02 | Reject local write | Report failure, no new active save or offline success; D intact. |
-| PL-03 | Delay worker reply | Exactly one durable save and membership change; no premature offline success. |
-| PL-04 | Absent worker, timeout, failed fetch or failed cache write | One save across reload, tabs, list and graph. Show “Saved, not available offline” and Retry; no endless loop. |
-| PL-05 | Retry fails twice then succeeds | Retry only download. One identity, no extra membership event. Prove A's body in a fresh offline tab. |
-| PL-06 | Remove during retry; deliver stale success | No resurrection, badge or orphan copy. D unaffected. |
-| PL-07 | Evict A; separately fail refresh of a usable copy | Keep bookmark, reconcile missing copy and offer Retry. Retain a still-readable prior copy. |
-| PL-08 | Same origin V4 → V5 → V4 with old/new tabs | Preserve `quartz-bookmarks`, `graph-visited`, unknown identities and recoverable originals. Repeat mapping without duplication, verify controller handoff and rollback without clearing storage. A slug is not proof of download. |
+| P0 case | Fault or action                                            | Required outcome; retain storage, events, UI and cache timeline                                                                                                                                                                   |
+| ------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PL-01   | Cancel confirmation                                        | No save, membership change or cache request.                                                                                                                                                                                      |
+| PL-02   | Reject local write                                         | Report failure, no new active save or offline success; D intact.                                                                                                                                                                  |
+| PL-03   | Delay worker reply                                         | Exactly one durable save and membership change; no premature offline success.                                                                                                                                                     |
+| PL-04   | Absent worker, timeout, failed fetch or failed cache write | One save across reload, tabs, list and graph. Show “Saved, not available offline” and Retry; no endless loop.                                                                                                                     |
+| PL-05   | Retry fails twice then succeeds                            | Retry only download. One identity, no extra membership event. Prove A's body in a fresh offline tab.                                                                                                                              |
+| PL-06   | Remove during retry; deliver stale success                 | No resurrection, badge or orphan copy. D unaffected.                                                                                                                                                                              |
+| PL-07   | Evict A; separately fail refresh of a usable copy          | Keep bookmark, reconcile missing copy and offer Retry. Retain a still-readable prior copy.                                                                                                                                        |
+| PL-08   | Same origin V4 → V5 → V4 with old/new tabs                 | Preserve `quartz-bookmarks`, `graph-visited`, unknown identities and recoverable originals. Repeat mapping without duplication, verify controller handoff and rollback without clearing storage. A slug is not proof of download. |
 
 ### Two custom graphs
 
@@ -205,12 +205,12 @@ These are leads from the prior audit, **not blanket expected failures**. Match t
 exact build, case, symptom and evidence before classifying a reproduced failure.
 Never carry a v4 exception into candidate acceptance.
 
-| Issue | Prior observation or source risk | Recheck and disposition |
-| --- | --- | --- |
+| Issue | Prior observation or source risk                                                                                                      | Recheck and disposition                                                                                             |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | KF-01 | LIVE nested Rails visit had no worker at completion; home activated one. V4 registration is relative and save/remove omit the prefix. | GO-02, PL-03–07: isolate registration, addressing and readable copies; unit 05. No prior full offline-cycle result. |
-| KF-02 | V4/LIVE omit See links; both scripts target shared containers. LIVE showed two Garden canvases, one zero-size. | GR-01/02: log disabled control separately from renderer failure; unit 06. |
-| KF-03 | LIVE recorded four resource entries for one contributor URL. Share resize cleanup is a source risk, not a measured leak. | AT-01/02: count actual requests and retained listeners separately; unit 04 parity, later measurement. |
-| KF-04 | Marker transform expects siblings and may hide native tables before setup. | RH-01: reproduce loader and wrapper variants before declaring failure; unit 04. |
+| KF-02 | V4/LIVE omit See links; both scripts target shared containers. LIVE showed two Garden canvases, one zero-size.                        | GR-01/02: log disabled control separately from renderer failure; unit 06.                                           |
+| KF-03 | LIVE recorded four resource entries for one contributor URL. Share resize cleanup is a source risk, not a measured leak.              | AT-01/02: count actual requests and retained listeners separately; unit 04 parity, later measurement.               |
+| KF-04 | Marker transform expects siblings and may hide native tables before setup.                                                            | RH-01: reproduce loader and wrapper variants before declaring failure; unit 04.                                     |
 
 Run negative controls on independent disposable copies. First show the healthy input
 reaches the assertion; require each mutation to fail **for the named reason**, not
@@ -227,20 +227,47 @@ from an unrelated crash. Keep clean and mutated reports. These are planned probe
 - **NC-05**: Pair a manifest with a stale editorial SHA. Reject the mismatch before
   comparison; event ordering and publication rehearsal belong to unit 02.
 
+## Replay from an integrated harness checkout
+
+Use the pinned Node runtime and installed lockfile dependencies in a disposable
+checkout with the unit 01 harness, V4 software and a fresh output directory.
+Run from the repository root. These commands describe a replay, not recorded results.
+
+```sh
+npm test
+node --test tests/site/server.test.mjs tests/site/audit.test.mjs
+npm run quartz -- build --verbose -d tests/site/fixtures -o public
+node tests/site/audit.mjs public --fixtures
+node tests/site/server.mjs public 4173
+```
+
+Inspect `http://127.0.0.1:4173/blog/`, then stop the manual server before browser
+execution. The config starts its own server and does not reuse a running one.
+For browser checks assume an externally preinstalled Playwright CLI on PATH,
+resolvable `playwright/test` and matching Chromium. Stop as BLOCKED if missing;
+do not use an auto-installing runner. Start with unset `SITE_REF`, `SITE_DIR` and
+`SITE_PORT`. For the last command set `HIST_OUTPUT` to the absolute directory of
+the independently built HIST synthetic artifact, never the V4 output.
+
+```sh
+playwright test --config tests/site/playwright.config.ts --list
+playwright test --config tests/site/playwright.config.ts
+SITE_REF=hist SITE_DIR="${HIST_OUTPUT:?required}" playwright test --config tests/site/playwright.config.ts garden-baseline.spec.mts --grep 'Garden graph controls'
+```
+
 ## Execution record and stop conditions
 
 Keep one record per case, reference, variant and environment outside published output:
 
-| Field | Capture |
-| --- | --- |
-| Identity | Run ID, case ID, severity, timestamp, reference, software/content/CMS SHAs, fixture digest, output ID, previous good artifact. |
-| Reproduction | Command, exit code, test title or manual steps, route, input/fault, browser revision, runtime, OS, viewport, theme, network, profile, cache and substitutes. |
-| Comparison | Actual baseline observation, candidate target, actual candidate observation, difference, status, known issue ID or none, separate infrastructure error or none. Use null for unobserved values. |
-| Evidence | Before/after artifact paths, diff, logs, traces, reviewer disposition, recovery and next gate. Redact secrets, private text and personal histories. |
+| Field        | Capture                                                                                                                                                                                         |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity     | Run ID, case ID, severity, timestamp, reference, software/content/CMS SHAs, fixture digest, output ID, previous good artifact.                                                                  |
+| Reproduction | Command, exit code, test title or manual steps, route, input/fault, browser revision, runtime, OS, viewport, theme, network, profile, cache and substitutes.                                    |
+| Comparison   | Actual baseline observation, candidate target, actual candidate observation, difference, status, known issue ID or none, separate infrastructure error or none. Use null for unobserved values. |
+| Evidence     | Before/after artifact paths, diff, logs, traces, reviewer disposition, recovery and next gate. Redact secrets, private text and personal histories.                                             |
 
-Record frozen install, utility tests, type/style check and build separately. Discover
-the site suite with `npx playwright test --config tests/site/playwright.config.ts --list`
-before running without `--list`. Discovery is not execution. Reconcile IDs to actual
+Record frozen install, utility tests, type/style check and build separately. Discovery
+with `--list` is not execution. Reconcile IDs to actual
 results; report PASS, FAIL, KNOWN-FAIL, BLOCKED and NOT RUN counts separately.
 PASS requires asserted evidence. A reproducible product mismatch is FAIL unless
 reviewed and matched to the ledger; KNOWN-FAIL still records the failed assertion.
