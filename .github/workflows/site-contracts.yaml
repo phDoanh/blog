@@ -1,0 +1,52 @@
+name: Site contracts
+
+on:
+  pull_request:
+    branches: [dev, v4]
+
+permissions:
+  contents: read
+
+jobs:
+  site-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          submodules: false
+          fetch-depth: 2
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .node-version
+
+      - run: npm ci
+
+      - name: Run Quartz and site contract tests
+        run: |
+          test -f tests/site/server.test.mjs
+          test -f tests/site/audit.test.mjs
+          npm test
+
+      - name: Build synthetic v4 site without editorial content
+        run: npm run quartz -- build --verbose -d tests/site/fixtures -o public
+
+      - name: Audit synthetic output
+        run: node tests/site/audit.mjs public --fixtures
+
+      # Browser checks remain a separate, pending local gate until tooling is pinned.
+      - name: Check application types
+        run: node_modules/.bin/tsc --noEmit
+
+      # Avoid inherited formatting debt. The merge commit's first parent is the PR base.
+      # Exclude the editorial gitlink and literal fixture inputs.
+      - name: Check formatting of changed files
+        shell: bash
+        run: |
+          git diff --name-only --diff-filter=ACMRT -z HEAD^1 HEAD -- . ':!content' ':!tests/site/fixtures/**' |
+            xargs -0 -r node_modules/.bin/prettier --check --ignore-unknown --
+
+      - name: Verify lockfile
+        run: git diff --exit-code -- package-lock.json
