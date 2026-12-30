@@ -12,11 +12,11 @@ before each build. Never combine one row's code with another's content and call 
 reference. LIVE means a local reconstruction of the recorded deployment, not a request
 to the public site.
 
-| Label | Software   | Editorial input                  | Use                                                                                                                                                                                                                            |
-| ----- | ---------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| V4    | `b515f52d` | `1eca7452`                       | Development baseline. Audit counted 24 eligible Markdown inputs, not 24 generated routes.                                                                                                                                      |
-| LIVE  | `be46ac80` | `fb20e395`                       | Last observed Pages release. Audit saw 21 index entries including index and tag notes.                                                                                                                                         |
-| HIST  | `d3db5936` | Synthetic fixtures at `e9b48262` | This interaction probe uses the enabled See links layout with synthetic content. Original gitlink `1d340ac0` is provenance only, not an input to this build. Not a performance baseline or a requirement to restore analytics. |
+| Label | Software   | Editorial input                  | Use                                                                                                                                                             |
+| ----- | ---------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| V4    | `b515f52d` | `1eca7452`                       | Development baseline. Audit counted 24 eligible Markdown inputs, not 24 generated routes.                                                                       |
+| LIVE  | `be46ac80` | `fb20e395`                       | Last observed Pages release. Audit saw 21 index entries including index and tag notes.                                                                          |
+| HIST  | `d3db5936` | Synthetic fixtures at `e9b48262` | See links interaction probe only. Original gitlink `1d340ac0` supplies only the required `.obsidian/snippets/img.css` build dependency, not notes. No mock CSS. |
 
 Resolve and record full SHAs. The audited V4/LIVE trees differed only at the gitlink.
 Compare their source-derived manifests, including the added
@@ -201,16 +201,17 @@ that the base synthetic fixture contains it.
 
 ## Known-fail ledger and controls
 
-These are leads from the prior audit, **not blanket expected failures**. Match the
+These are audit leads and reference findings, **not blanket expected failures**. Match the
 exact build, case, symptom and evidence before classifying a reproduced failure.
 Never carry a v4 exception into candidate acceptance.
 
-| Issue | Prior observation or source risk                                                                                                      | Recheck and disposition                                                                                             |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| KF-01 | LIVE nested Rails visit had no worker at completion; home activated one. V4 registration is relative and save/remove omit the prefix. | GO-02, PL-03–07: isolate registration, addressing and readable copies; unit 05. No prior full offline-cycle result. |
-| KF-02 | V4/LIVE omit See links; both scripts target shared containers. LIVE showed two Garden canvases, one zero-size.                        | GR-01/02: log disabled control separately from renderer failure; unit 06.                                           |
-| KF-03 | LIVE recorded four resource entries for one contributor URL. Share resize cleanup is a source risk, not a measured leak.              | AT-01/02: count actual requests and retained listeners separately; unit 04 parity, later measurement.               |
-| KF-04 | Marker transform expects siblings and may hide native tables before setup.                                                            | RH-01: reproduce loader and wrapper variants before declaring failure; unit 04.                                     |
+| Issue | Prior observation or source risk                                                                                                      | Recheck and disposition                                                                                                                                                                        |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| KF-01 | LIVE nested Rails visit had no worker at completion; home activated one. V4 registration is relative and save/remove omit the prefix. | GO-02, PL-03–07: isolate registration, addressing and readable copies; unit 05. No prior full offline-cycle result.                                                                            |
+| KF-02 | V4/LIVE omit See links; both scripts target shared containers. LIVE showed two Garden canvases, one zero-size.                        | GR-01/02: log disabled control separately from renderer failure; unit 06.                                                                                                                      |
+| KF-03 | LIVE recorded four resource entries for one contributor URL. Share resize cleanup is a source risk, not a measured leak.              | AT-01/02: count actual requests and retained listeners separately; unit 04 parity, later measurement.                                                                                          |
+| KF-04 | Marker transform expects siblings and may hide native tables before setup.                                                            | RH-01: reproduce loader and wrapper variants before declaring failure; unit 04.                                                                                                                |
+| KF-05 | Both real V4 and LIVE list `tags/Expert` in the index, RSS and sitemap without emitting HTML: no indexed note bears the Expert tag.   | MO-02: the default audit fails. Only on those frozen references, `--v4-reference` labels `missing-indexed-route:tags/Expert` as a known issue, not a pass. Never use this flag on a candidate. |
 
 Run negative controls on independent disposable copies. First show the healthy input
 reaches the assertion; require each mutation to fail **for the named reason**, not
@@ -246,13 +247,37 @@ execution. The config starts its own server and does not reuse a running one.
 For browser checks assume an externally preinstalled Playwright CLI on PATH,
 resolvable `playwright/test` and matching Chromium. Stop as BLOCKED if missing;
 do not use an auto-installing runner. Start with unset `SITE_REF`, `SITE_DIR` and
-`SITE_PORT`. For the last command set `HIST_OUTPUT` to the absolute directory of
-the independently built HIST synthetic artifact, never the V4 output.
+`SITE_PORT`.
 
 ```sh
 playwright test --config tests/site/playwright.config.ts --list
 playwright test --config tests/site/playwright.config.ts
-SITE_REF=hist SITE_DIR="${HIST_OUTPUT:?required}" playwright test --config tests/site/playwright.config.ts garden-baseline.spec.mts --grep 'Garden graph controls'
+```
+
+## Historical probe replay
+
+Run from the integrated harness root in Bash. Set `HIST_ROOT` to a fresh disposable
+checkout of the historical code with dependencies installed and no initialized
+content submodule. Set `CONTENT_REPO` to a local content repository containing the
+original gitlink commit. The import at `quartz/styles/custom.scss:3` requires the
+exact CSS blob below. Stop if unavailable; never substitute styles or original notes.
+
+```sh
+(
+  set -euo pipefail
+  : "${HIST_ROOT:?absolute historical checkout path}" "${CONTENT_REPO:?local repository path}"
+  test "$(git -C "$HIST_ROOT" rev-parse HEAD)" = d3db5936afe473e843d79a9e9459c8e4bd69b6f0
+  content_sha=1d340ac0d5d6e6ef891859c007ebc18d81b08fe4
+  css=.obsidian/snippets/img.css
+  test ! -e "$HIST_ROOT/content/.git"
+  test ! -e "$HIST_ROOT/content/$css"
+  mkdir -p "$HIST_ROOT/content"
+  git -C "$CONTENT_REPO" archive "$content_sha" -- "$css" | tar -x -C "$HIST_ROOT/content"
+  test "$(git hash-object --no-filters "$HIST_ROOT/content/$css")" = e4616e684ac45fa94a737163fe024cb4303bcf40
+  git archive e9b482627744b67a3e86ef36e523c1b6cee3d546 -- tests/site/fixtures | tar -x -C "$HIST_ROOT"
+  (cd "$HIST_ROOT" && npm run quartz -- build --verbose -d tests/site/fixtures -o public)
+  SITE_REF=hist SITE_DIR="$HIST_ROOT/public" playwright test --config tests/site/playwright.config.ts garden-baseline.spec.mts --grep 'Garden graph controls; See links enabled \(HIST\)$'
+)
 ```
 
 ## Execution record and stop conditions
