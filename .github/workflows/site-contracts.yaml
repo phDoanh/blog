@@ -34,7 +34,9 @@ jobs:
         run: npm run quartz -- build --verbose -d tests/site/fixtures -o public
 
       - name: Audit synthetic output
-        run: node tests/site/audit.mjs public --fixtures
+        run: |
+          node tests/site/audit.mjs public --fixtures
+          AUDIT_FIXTURE_OUTPUT=public node --test tests/site/audit.test.mjs
 
       # Browser checks remain a separate, pending local gate until tooling is pinned.
       - name: Check application types
