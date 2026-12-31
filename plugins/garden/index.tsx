@@ -7,11 +7,20 @@ import style from "./garden.scss"
 // @ts-expect-error Quartz bundles inline scripts as text.
 import script from "./garden.inline"
 
+// Install before the button can be painted on a direct visit. Only mark
+// the actual button, never a slug or a save/remove decision. The first nav
+// replaces this temporary handler with the normal confirmation flow.
+const earlyPlant = `document.currentScript.parentElement.onclick = event => {
+  const button = event.target.closest(".bookmark-btn")
+  if (button) button.ariaBusy = "true"
+}`
+
 const Plant: QuartzComponent = ({ fileData }) => {
   const { slug, relativePath } = fileData
   if (!slug || /^(index|tags)(\/|$)|\/index$/.test(slug)) return null
   return (
     <div class="plant">
+      <script dangerouslySetInnerHTML={{ __html: earlyPlant }} />
       <button
         id="bookmark-btn"
         type="button"
