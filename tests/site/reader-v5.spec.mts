@@ -66,6 +66,18 @@ test("canonical, JSON-LD, manifest and URL-based discussion config", async ({ pa
   expect(app).toMatchObject({ name: "BlogbyD", display: "standalone" })
   expect(new URL(app.start_url, manifestURL).href).toBe(baseURL)
   expect(new URL(app.scope, manifestURL).href).toBe(baseURL)
+  expect(app.icons.map((icon: { sizes: string }) => icon.sizes)).toEqual(["192x192", "512x512"])
+  for (const asset of [...app.icons, ...app.screenshots]) {
+    const path = new URL(asset.src, manifestURL).href
+    expect(path.startsWith(baseURL + "static/")).toBe(true)
+    const file = await page.request.get(path, { maxRedirects: 0 })
+    expect(file.status()).toBe(200)
+    expect(file.headers()["content-type"]).toBe("image/png")
+    const png = await file.body()
+    // The PNG IHDR contains the encoded dimensions, not the display size.
+    expect(png.toString("ascii", 12, 16)).toBe("IHDR")
+    expect(asset.sizes).toBe(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`)
+  }
 
   for (const [selector, name] of [
     ['link[rel="icon"][type="image/svg+xml"]', "favicon.svg"],
@@ -91,6 +103,7 @@ test("canonical, JSON-LD, manifest and URL-based discussion config", async ({ pa
     inLanguage: "ja",
     author: { name: "Doanh" },
     dateModified: expect.stringMatching(/^2025-02-12/),
+    datePublished: expect.stringMatching(/^2025-01-01/),
   })
   const discussion = page.locator("#comment-box script")
   await expect(discussion).toHaveAttribute("data-repo", "PhDoanh/blog")

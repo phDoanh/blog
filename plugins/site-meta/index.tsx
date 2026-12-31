@@ -4,11 +4,13 @@ import type { QuartzLayout } from "../../quartz/plugins/loader/config-loader"
 import { legacySlug } from "../legacy-routes"
 import { excludeRootImage, legacyHeadings } from "./compatibility"
 import { discussion, withMetadata, withNotFoundCopy } from "./components"
+import { siteManifest } from "./manifest"
 // @ts-ignore Quartz bundles .inline.ts imports as browser scripts.
 import script from "./comments.inline"
 
 export function applyMetadata(config: QuartzConfig, layout: QuartzLayout): void {
   const { emitters, transformers, pageTypes } = config.plugins
+  emitters.push(siteManifest())
   const og = emitters.find((emitter) => emitter.name === "CustomOgImages")
   if (og) excludeRootImage(og)
   const notFound = pageTypes?.find((page) => page.name === "404")
