@@ -125,6 +125,10 @@ plugins:
       enableCaseRedirects: true
   - source: "@quartz-community/favicon"
     enabled: true
+  - source: "@quartz-community/og-image"
+    enabled: true
+    options:
+      excludeRoot: true
   - source: "@quartz-community/content-page"
     enabled: true
   - source: "@quartz-community/folder-page"
