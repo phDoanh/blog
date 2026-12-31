@@ -35,6 +35,41 @@ jobs:
             *) echo "Unsupported Quartz version" >&2; exit 1 ;;
           esac
 
+      - name: Check out the frozen v4 reference for the v5 crossover
+        if: steps.quartz.outputs.major == '5'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: 917d13cc52a705271c4c32bbbc77ae7f9dfbf819
+          path: prof/v4-reference
+          persist-credentials: false
+          submodules: false
+
+      - name: Use the reference runtime
+        if: steps.quartz.outputs.major == '5'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: prof/v4-reference/.node-version
+
+      - name: Build an independent v4 fixture for the v5 crossover
+        if: steps.quartz.outputs.major == '5'
+        run: |
+          diff -qr tests/site/fixtures prof/v4-reference/tests/site/fixtures
+          (
+            cd prof/v4-reference
+            test "$(node -v)" = "$(cat .node-version)"
+            npm ci --no-audit --no-fund
+            npm run quartz -- build -d tests/site/fixtures -o public
+            node tests/site/audit.mjs public --fixtures
+          )
+          # Keep v4 tests out of recursive v5 test discovery.
+          mv prof/v4-reference "$RUNNER_TEMP/v4-reference"
+
+      - name: Restore the v5 runtime
+        if: steps.quartz.outputs.major == '5'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .node-version
+
       - name: Pin the v5 npm CLI for this runner
         if: steps.quartz.outputs.major == '5'
         run: |
@@ -59,7 +94,7 @@ jobs:
           ./node_modules/.bin/tsc --noEmit --pretty false
           ./node_modules/.bin/tsc --ignoreConfig --module nodenext --target esnext --strict --skipLibCheck \
             --types node --noUnusedLocals --noUnusedParameters --noEmit \
-            tests/site/*.mts tests/site/playwright.config.ts
+            tests/site/*.mts tests/site/*.spec.ts tests/site/playwright.config.ts
 
       - name: Run v5 engine and site tests
         if: steps.quartz.outputs.major == '5'
@@ -83,15 +118,25 @@ jobs:
         if: steps.quartz.outputs.major == '5'
         run: npm run quartz -- build -d tests/site/fixtures -o prof/reader-site
 
-      - name: Check v5 reader contracts on desktop and mobile
+      - name: Check v5 reader, Garden and v4 crossover contracts on desktop and mobile
         if: steps.quartz.outputs.major == '5'
         env:
+          V4_DIR: ${{ runner.temp }}/v4-reference/public
           SITE_DIR: ${{ github.workspace }}/prof/reader-site
+        shell: bash
         run: |
-          test -s "$SITE_DIR/guides/alpha.html"
-          test -s "$SITE_DIR/site.webmanifest"
-          ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts reader-v5.spec.mts --list
-          ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts reader-v5.spec.mts --workers=1 --timeout=90000 --reporter=list
+          for site in "$V4_DIR" "$SITE_DIR"; do
+            for file in guides/alpha.html bookmarks.html offline.html sw.js site.webmanifest; do
+              test -s "$site/$file"
+            done
+          done
+          node tests/site/v5-output.mjs "$V4_DIR" "$SITE_DIR"
+          specs=(reader-v5.spec.mts plant.spec.ts crossover.spec.mts)
+          for spec in "${specs[@]}"; do
+            test -s "tests/site/$spec"
+          done
+          ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts "${specs[@]}" --list
+          ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts "${specs[@]}" --workers=1 --timeout=90000 --reporter=list
 
       - name: Run Quartz and site contract tests
         if: steps.quartz.outputs.major == '4'
