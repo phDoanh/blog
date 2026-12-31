@@ -131,6 +131,12 @@ async function membership(page: Page) {
   await expect(plant(page)).toHaveClass(/\bactive\b/)
   await expect(plant(page)).toHaveAttribute("aria-pressed", "true")
   expect(await saved(page)).toEqual([delta, alpha])
+  const graph = page.locator('[data-graph-owner="garden"] [data-node-id]')
+  await expect
+    .poll(() =>
+      graph.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-node-id")).sort()),
+    )
+    .toEqual([alpha, delta])
 }
 
 async function direct(page: Page, type: "CACHE_PAGE" | "STATUS_PAGE", url = target) {
