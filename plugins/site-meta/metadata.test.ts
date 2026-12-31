@@ -8,6 +8,7 @@ import { toHtml } from "hast-util-to-html"
 import Head from "../../quartz/components/Head"
 import NotFound from "../../quartz/components/pages/404"
 import type { QuartzComponentProps } from "../../quartz/components/types"
+import { normalizeFrontmatter } from "../../quartz/plugins/builtins/frontmatter"
 import type { QuartzEmitterPluginInstance } from "../../quartz/plugins/types"
 import { discussion, withMetadata, withNotFoundCopy } from "./components"
 import { excludeRootImage, legacyHeadings } from "./compatibility"
@@ -24,7 +25,11 @@ function page(slug: string, baseUrl = "example.org/notes") {
       filePath: slug + ".md",
       frontmatter: { title: "A </script> & 文", lang: "ja", tags: ["beginner"] },
       tagLabels: { beginner: "Beginner" },
-      dates: { modified: new Date("2025-02-12"), published: new Date("2026-12-31") },
+      dates: {
+        created: new Date("2026-12-30T18:03:00Z"),
+        modified: new Date("2025-02-12"),
+        published: new Date("2026-12-31"),
+      },
       fallbackDates: ["published"],
     },
     externalResources: {
@@ -62,6 +67,35 @@ test("structured data is parseable raw JSON; deep assets, native URLs and feeds 
     assert.ok(html.includes(resource))
   assert.match(html, /name="blog-root" content="\/notes\/"/)
   assert.match(render(h(SiteHead, page("index", "example.org"))), /name="blog-root" content="\/"/)
+})
+
+test("JSON-LD only reports publication dates supplied by the author", () => {
+  for (const [raw, expected] of [
+    [{ publish: true, updated: "2025-02-12" }, undefined],
+    [{ created: "2025-02-10" }, undefined],
+    [{ published: "not-a-date" }, undefined],
+    [{ date: "2025-01-01" }, "2025-01-01"],
+    [{ publishDate: "2025-01-02" }, "2025-01-02"],
+    [{ published: "2025-01-03", date: "2025-01-01" }, "2025-01-03"],
+  ] as const) {
+    const props = page("guides/a")
+    const data = props.fileData
+    Object.assign(data.frontmatter!, raw)
+    normalizeFrontmatter(data.frontmatter!, "Note")
+    if (expected) {
+      data.dates!.published = new Date(expected + "T00:00:00")
+      data.fallbackDates = []
+    } else if ("published" in raw) {
+      data.dates!.published = new Date(NaN)
+      data.fallbackDates = []
+    }
+    const html = render(h(SiteHead, props))
+    const json = JSON.parse(
+      html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)![1]!,
+    )
+    assert.equal(json.datePublished, expected && data.dates!.published.toISOString())
+    assert.equal(json.dateModified, "2025-02-12T00:00:00.000Z")
+  }
 })
 
 test("native OG preview on the article, site preview on home", () => {

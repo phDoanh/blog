@@ -1,7 +1,7 @@
 import { cloneElement, isValidElement, toChildArray } from "preact"
 import type { QuartzComponent, QuartzComponentProps } from "../../quartz/components/types"
 import { siteBasePath } from "../../quartz/util/basePath"
-import { realDate } from "../../quartz/util/dates"
+import { dateIsFromFrontmatter, realDate } from "../../quartz/util/dates"
 import { unescapeHTML } from "../../quartz/util/escape"
 import { joinSegments, simplifySlug } from "../../quartz/util/path"
 import type { FullSlug } from "../../quartz/util/path"
@@ -24,6 +24,9 @@ export function withMetadata(Head: QuartzComponent): QuartzComponent {
     const labels = fileData.tagLabels as Record<string, string> | undefined
     const tags = (fm?.tags ?? []).map((tag) => labels?.[tag] ?? tag)
     const canonical = joinSegments(`https://${cfg.baseUrl}`, encodeURI(simplifySlug(slug!)))
+    // File creation may be checkout time. Only a publication date declared
+    // by the author (including Quartz's normalized aliases) is meaningful.
+    const published = realDate(fileData, "published")
     const structured = {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -34,9 +37,9 @@ export function withMetadata(Head: QuartzComponent): QuartzComponent {
       description: description || undefined,
       inLanguage: lang,
       dateModified: realDate(fileData, "modified")?.toISOString(),
-      datePublished: (
-        realDate(fileData, "published") ?? realDate(fileData, "created")
-      )?.toISOString(),
+      datePublished: dateIsFromFrontmatter(fileData, published, "published")
+        ? published?.toISOString()
+        : undefined,
       author,
       publisher: author,
       mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
