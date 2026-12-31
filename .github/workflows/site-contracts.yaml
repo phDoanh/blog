@@ -11,6 +11,8 @@ jobs:
   site-contracts:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      TZ: UTC
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -23,6 +25,9 @@ jobs:
           node-version-file: .node-version
 
       - run: npm ci
+
+      - name: Install Chromium headless shell and system dependencies
+        run: ./node_modules/.bin/playwright install --with-deps --only-shell chromium
 
       - name: Run Quartz and site contract tests
         run: |
@@ -38,7 +43,18 @@ jobs:
           node tests/site/audit.mjs public --fixtures
           AUDIT_FIXTURE_OUTPUT=public node --test tests/site/audit.test.mjs
 
-      # Browser checks remain a separate, pending local gate until tooling is pinned.
+      - name: Check browser test types
+        run: >-
+          ./node_modules/.bin/tsc --module nodenext --target esnext --strict --skipLibCheck
+          --types node --noUnusedLocals --noUnusedParameters --noEmit
+          tests/site/*.mts tests/site/playwright.config.ts
+
+      - name: Discover browser contracts
+        run: ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts --list
+
+      - name: Run browser contracts against synthetic output
+        run: ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts
+
       - name: Check application types
         shell: bash
         run: |
