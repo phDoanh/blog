@@ -1,0 +1,81 @@
+name: Site contracts
+
+on:
+  pull_request:
+    branches: [dev, v4]
+
+permissions:
+  contents: read
+
+jobs:
+  site-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          submodules: false
+          fetch-depth: 2
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .node-version
+
+      - run: npm ci
+
+      - name: Install Chromium headless shell and system dependencies
+        run: ./node_modules/.bin/playwright install --with-deps --only-shell chromium
+
+      - name: Run Quartz and site contract tests
+        run: |
+          test -f tests/site/server.test.mjs
+          test -f tests/site/audit.test.mjs
+          npm test
+
+      - name: Build synthetic v4 site without editorial content
+        run: npm run quartz -- build --verbose -d tests/site/fixtures -o public
+
+      - name: Audit synthetic output
+        run: |
+          node tests/site/audit.mjs public --fixtures
+          AUDIT_FIXTURE_OUTPUT=public node --test tests/site/audit.test.mjs
+
+      - name: Check browser test types
+        run: >-
+          ./node_modules/.bin/tsc --module nodenext --target esnext --strict --skipLibCheck
+          --types node --noUnusedLocals --noUnusedParameters --noEmit
+          tests/site/*.mts tests/site/playwright.config.ts
+
+      - name: Discover browser contracts
+        run: ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts --list
+
+      - name: Run browser contracts against synthetic output
+        run: ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts
+
+      - name: Check application types
+        shell: bash
+        run: |
+          # Only the single diagnostic reproduced on both frozen v4 references is inherited.
+          inherited="quartz/plugins/transformers/commentMarker.ts(182,21): error TS18048: 'index' is possibly 'undefined'."
+          status=0
+          diagnostics=$(node_modules/.bin/tsc --noEmit --pretty false 2>&1) || status=$?
+          if [[ $status == 2 && $diagnostics == "$inherited" ]]; then
+            echo "::warning::Inherited v4 diagnostic: $diagnostics"
+          elif [[ $status != 0 || -n $diagnostics ]]; then
+            printf 'Unexpected TypeScript result (exit %s):\n%s\n' "$status" "$diagnostics" >&2
+            exit 1
+          fi
+
+      # Avoid inherited formatting debt. The merge commit's first parent is the PR base.
+      # Exclude the editorial gitlink and literal fixture inputs.
+      - name: Check formatting of changed files
+        shell: bash
+        run: |
+          git diff --name-only --diff-filter=ACMRT -z HEAD^1 HEAD -- . ':!content' ':!tests/site/fixtures/**' |
+            xargs -0 -r node_modules/.bin/prettier --check --ignore-unknown --
+
+      - name: Verify lockfile
+        run: git diff --exit-code -- package-lock.json

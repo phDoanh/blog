@@ -114,6 +114,7 @@
     "eslint": "^9.39.2",
     "globals": "^17.1.0",
     "jiti": "^2.6.1",
+    "playwright": "1.65.1",
     "prettier": "^3.5.3",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3",
