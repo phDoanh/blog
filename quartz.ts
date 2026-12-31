@@ -4,6 +4,8 @@ import { applyShell, configureShell } from "./plugins/site-shell"
 import { applyMetadata } from "./plugins/site-meta"
 import { applyTools } from "./plugins/article-tools"
 import { applyResources } from "./plugins/resources"
+import { applyGarden } from "./plugins/garden"
+import { applyOffline } from "./plugins/offline"
 
 // Plugin options must be registered before the native components are instantiated.
 configureShell()
@@ -13,6 +15,8 @@ applyShell(config, slots)
 applyMetadata(config, slots)
 applyTools(config, slots)
 applyResources(config, slots)
+applyGarden(config, slots)
+applyOffline(config, slots)
 applyLegacyRoutes(config)
 
 export default config
