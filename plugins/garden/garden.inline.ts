@@ -126,6 +126,7 @@ document.addEventListener("nav", () => {
   const list = document.getElementById("bookmark-list-container")
   const count = document.getElementById("bookmark-count")
   if (!plant && !list) return
+  const { slug = "", legacySlug: legacy = slug } = plant?.dataset ?? {}
   const root = document.querySelector<HTMLMetaElement>('meta[name="blog-root"]')?.content ?? "/"
   const error = plant?.parentElement?.querySelector<HTMLElement>('[role="alert"]')
   const controller = new AbortController()
@@ -142,8 +143,9 @@ document.addEventListener("nav", () => {
     try {
       return readBookmarks(localStorage)
     } catch {
-      if (error) error.textContent = "Could not read saved articles."
-      if (count) count.textContent = "Could not read saved articles."
+      for (const node of [error, count]) {
+        if (node) node.textContent = "Could not read saved articles."
+      }
       return undefined
     }
   }
@@ -183,8 +185,7 @@ document.addEventListener("nav", () => {
     if (!keys) return
     states.clear()
     if (plant) {
-      const slug = plant.dataset.slug!
-      const saved = hasBookmark(keys, slug, plant.dataset.legacySlug ?? slug)
+      const saved = hasBookmark(keys, slug, legacy)
       plant.classList.toggle("active", saved)
       plant.setAttribute("aria-pressed", String(saved))
       const status = plant.parentElement!.querySelector<HTMLElement>(".plant-status")!
@@ -220,46 +221,48 @@ document.addEventListener("nav", () => {
   }
 
   if (plant) {
-    const slug = plant.dataset.slug!
-    const legacy = plant.dataset.legacySlug ?? slug
-    plant.addEventListener(
-      "click",
-      () => {
-        if (error) error.textContent = ""
-        const keys = read()
-        if (!keys) return
-        const isRemoving = hasBookmark(keys, slug, legacy)
-        ask(isRemoving, async () => {
-          function commit() {
-            if (signal.aborted) return
-            if (changeMembership(localStorage, slug, legacy, !isRemoving)) {
-              if (isRemoving) {
-                downloads.delete(slug)
-                void offline("remove", slug).catch(() => false)
-              } else requestCopy(slug)
-              document.dispatchEvent(
-                new CustomEvent("bookmarkchange", { detail: { slug, isRemoving } }),
-              )
-            }
-            render()
+    function activate() {
+      if (error) error.textContent = ""
+      const keys = read()
+      if (!keys) return
+      const isRemoving = hasBookmark(keys, slug, legacy)
+      ask(isRemoving, async () => {
+        function commit() {
+          if (signal.aborted) return
+          if (changeMembership(localStorage, slug, legacy, !isRemoving)) {
+            if (isRemoving) {
+              downloads.delete(slug)
+              void offline("remove", slug).catch(() => false)
+            } else requestCopy(slug)
+            document.dispatchEvent(
+              new CustomEvent("bookmarkchange", { detail: { slug, isRemoving } }),
+            )
           }
-          // Serialize read/modify/write across supporting tabs without holding
-          // the lock for the worker response or confirmation dialog.
-          try {
-            if (navigator.locks) await navigator.locks.request(bookmarkKey, commit)
-            else commit()
-          } catch {
-            if (!signal.aborted && error) {
-              error.textContent = isRemoving
-                ? "Could not remove this article."
-                : "Could not save this article."
-            }
+          render()
+        }
+        // Serialize read/modify/write across supporting tabs without holding
+        // the lock for the worker response or confirmation dialog.
+        try {
+          if (navigator.locks) await navigator.locks.request(bookmarkKey, commit)
+          else commit()
+        } catch {
+          if (!signal.aborted && error) {
+            error.textContent = isRemoving
+              ? "Could not remove this article."
+              : "Could not save this article."
           }
-        })
-      },
-      { signal },
-    )
+        }
+      })
+    }
+    plant.parentElement!.onclick = null
+    plant.addEventListener("click", activate, { signal })
     render()
+    // Coalesce repeated early inputs. Read membership when opening the dialog
+    // rather than trusting the initial markup or synthesizing another click.
+    if (plant.ariaBusy === "true") {
+      plant.ariaBusy = null
+      activate()
+    }
   }
   if (list && count) {
     void fetchData
@@ -272,7 +275,7 @@ document.addEventListener("nav", () => {
       })
   }
 
-  window.addEventListener(
+  addEventListener(
     "storage",
     (event) => {
       if (event.key === bookmarkKey || event.key === null) render()
@@ -280,8 +283,8 @@ document.addEventListener("nav", () => {
     { signal },
   )
   updates?.addEventListener("message", (event) => check(event.data), { signal })
-  window.addEventListener("focus", recheck, { signal })
-  window.addEventListener(
+  addEventListener("focus", recheck, { signal })
+  addEventListener(
     "pageshow",
     (event) => {
       if (event.persisted) render()
