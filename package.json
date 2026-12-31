@@ -44,6 +44,7 @@
     "@floating-ui/dom": "^1.7.4",
     "@myriaddreamin/rehype-typst": "^0.7.0",
     "@napi-rs/simple-git": "1.2.0",
+    "@phdoanh/blog-shell": "file:plugins/blog-shell",
     "@quartz-community/alias-redirects": "^1.0.7",
     "@quartz-community/article-title": "^1.1.0",
     "@quartz-community/backlinks": "^1.0.4",
