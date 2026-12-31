@@ -69,4 +69,14 @@ done
 git diff --no-renames --name-status "$dev" "$tag" -- quartz | cut -f1 | sort | uniq -c
 ```
 
-For a **separate integrated 03 checkout**, compare `git diff --name-status c133b795 HEAD -- quartz` (only the 21 static files and custom stylesheet allowed) and `git diff --exit-code 741f9c2d HEAD -- quartz/static .github/workflows .gitmodules content` (no change). Review the actual stylesheet diff, not just its path. Reassess the register if dev, content or the upstream pin moves.
+## Foundation review on current dev
+
+The register above stays frozen at PR #43. The review base is now `c48430708cf91810cbba5b9509beed4ed558d63b`. The only change since that inventory is the content gitlink, now `5f7c1bcda6fadbba46c3a2e3b1cb6a6c5d561c81`. Do not restore the old pointer. Recheck these comparisons if dev, content or the upstream pin moves:
+
+```bash
+git diff --name-status 741f9c2d c4843070  # content only
+git diff --name-status c133b795 HEAD -- quartz  # 21 retained assets and custom.scss
+git diff --exit-code c4843070 HEAD -- quartz/static .gitmodules content tests/site .github ':!.github/workflows/site-contracts.yaml'
+```
+
+The [PR check](../.github/workflows/site-contracts.yaml) selects the contract by the tested package version. V4 keeps the browser suite and its one known type diagnostic. V5 checks both TypeScript projects without that exception, runs Node tests and verifies synthetic publication, including withheld files and the CMS pair. It does **not** certify the reader flows in units 04–06. No publishing workflow changes here. Do not promote this foundation alone to production.
