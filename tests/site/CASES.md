@@ -252,6 +252,7 @@ npm test
 node --test tests/site/server.test.mjs tests/site/audit.test.mjs
 npm run quartz -- build --verbose -d tests/site/fixtures -o public
 node tests/site/audit.mjs public --fixtures
+AUDIT_FIXTURE_OUTPUT=public node --test tests/site/audit.test.mjs
 node tests/site/server.mjs public 4173
 ```
 
