@@ -38,7 +38,9 @@ test("nested article renders math, code, callouts, dates and curated tags", asyn
   await expect(community).toHaveAttribute("href", "https://www.facebook.com/techiesGarden")
   await more.click()
   await expect(page).toHaveURL("guides/")
-  await expect(article).toContainText("Short examples for practicing with small data sets.")
+  await expect(
+    page.locator('main.center > [data-quartz-plugin="folder-page"] > article'),
+  ).toContainText("Short examples for practicing with small data sets.")
   await expect(page.locator(".edit-page-btn")).toHaveCount(0)
 })
 

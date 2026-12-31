@@ -34,9 +34,27 @@
 }
 
 .page-header > header {
-  gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.5rem;
   margin: 0;
-  overflow-x: auto;
+  overflow: visible;
+
+  // Plant can show an offline receipt. Keep the other actions reachable
+  // without scrolling the header or cutting off a status message.
+  .plant {
+    max-width: 100%;
+  }
+
+  @media (max-width: 800px) {
+    column-gap: 0.125rem;
+    :is(.bookmark-btn, .share-button, .edit-page-btn, .graph-trigger-button, .readermode) {
+      min-height: 44px;
+      padding: 0.45rem;
+      box-sizing: border-box;
+    }
+  }
 }
 .page-header .readermode {
   width: auto;
