@@ -6,6 +6,7 @@ import { applyTools } from "./plugins/article-tools"
 import { applyResources } from "./plugins/resources"
 import { applyGarden } from "./plugins/garden"
 import { applyOffline } from "./plugins/offline"
+import { applyGraphs } from "./plugins/graphs"
 
 // Plugin options must be registered before the native components are instantiated.
 configureShell()
@@ -17,6 +18,7 @@ applyTools(config, slots)
 applyResources(config, slots)
 applyGarden(config, slots)
 applyOffline(config, slots)
+applyGraphs(config, slots)
 applyLegacyRoutes(config)
 
 export default config

@@ -49,7 +49,7 @@
 
   @media (max-width: 800px) {
     column-gap: 0.125rem;
-    :is(.bookmark-btn, .share-button, .edit-page-btn, .readermode) {
+    :is(.bookmark-btn, .share-button, .edit-page-btn, .graph-trigger-button, .readermode) {
       min-height: 44px;
       padding: 0.45rem;
       box-sizing: border-box;

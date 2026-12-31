@@ -64,11 +64,6 @@ const Garden: QuartzComponent = ({ cfg }) => (
   </div>
 )
 
-const GardenEntry: QuartzComponent = ({ cfg }) => {
-  const home = new URL(`https://${cfg.baseUrl ?? "example.com"}`).pathname.replace(/\/?$/, "/")
-  return <a href={home + "bookmarks"}>Open Garden</a>
-}
-
 const Fallback: QuartzComponent = ({ cfg }) => {
   const home = new URL(`https://${cfg.baseUrl ?? "example.com"}`).pathname.replace(/\/?$/, "/")
   return (
@@ -111,11 +106,6 @@ export function applyGarden(config: QuartzConfig, layout: QuartzLayout): void {
   )
   defaults.header = [Plant, ...(defaults.header ?? [])]
   if (byPageType.content?.header) byPageType.content.header.unshift(Plant)
-  // Keep Garden reachable on direct visits, even when client scripts are disabled.
-  defaults.afterBody = [GardenEntry, ...(defaults.afterBody ?? [])]
-  for (const [type, slots] of Object.entries(byPageType)) {
-    if (type !== "404" && slots.afterBody) slots.afterBody = [GardenEntry, ...slots.afterBody]
-  }
   byPageType.bookmarks = {
     header: [],
     beforeBody: defaults.beforeBody?.slice(0, 2), // Site breadcrumbs and title only.
