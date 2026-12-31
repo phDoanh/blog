@@ -131,7 +131,7 @@ jobs:
             done
           done
           node tests/site/v5-output.mjs "$V4_DIR" "$SITE_DIR"
-          specs=(reader-v5.spec.mts plant.spec.ts graphs.spec.ts crossover.spec.mts)
+          specs=(reader-v5.spec.mts reader-learning.spec.mts plant.spec.ts graphs.spec.ts crossover.spec.mts)
           for spec in "${specs[@]}"; do
             test -s "tests/site/$spec"
           done

@@ -7,6 +7,7 @@ import { applyResources } from "./plugins/resources"
 import { applyGarden } from "./plugins/garden"
 import { applyOffline } from "./plugins/offline"
 import { applyGraphs } from "./plugins/graphs"
+import { applyReader } from "./plugins/reader"
 
 // Plugin options must be registered before the native components are instantiated.
 configureShell()
@@ -19,6 +20,7 @@ applyResources(config, slots)
 applyGarden(config, slots)
 applyOffline(config, slots)
 applyGraphs(config, slots)
+applyReader(config, slots)
 applyLegacyRoutes(config)
 
 export default config

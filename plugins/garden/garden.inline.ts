@@ -88,6 +88,7 @@ function requestCopy(slug: string) {
 
 function listItem(root: string, slug: string, page: Page, locale: string) {
   const li = element("li", "section-li")
+  li.dataset.readerSlug = slug
   const section = element("div", "section")
   const meta = element("p", "meta")
   const date = new Date(page.date ?? "")
@@ -176,6 +177,8 @@ document.addEventListener("nav", () => {
         }
         container.append(retry)
       }
+      if (list)
+        document.dispatchEvent(new CustomEvent("readeroffline", { detail: { slug, available } }))
     })
   }
 
@@ -265,6 +268,16 @@ document.addEventListener("nav", () => {
     }
   }
   if (list && count) {
+    document.addEventListener("readerimport", render, { signal })
+    document.addEventListener(
+      "readerrefresh",
+      (event) => {
+        const slug = (event as CustomEvent<{ slug: string }>).detail.slug
+        check(slug)
+        updates?.postMessage(slug)
+      },
+      { signal },
+    )
     void fetchData
       .then((data) => {
         index = data
