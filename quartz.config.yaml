@@ -1,0 +1,229 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# Standalone policy: do not inherit the example site's filters, plugins or analytics.
+configuration:
+  pageTitle: "ɓlog×ɗoanh"
+  pageTitleSuffix: ""
+  enableSPA: true
+  enablePopovers: true
+  prefetch: "off"
+  analytics: null
+  locale: en-US
+  baseUrl: phdoanh.github.io/blog
+  ignorePatterns:
+    - templates
+    - .obsidian
+    - README.md
+    - LICENSE.md
+    - _infio_prompts
+    - .infio_json_db
+    - .github
+    - private
+  publishAssets: referenced
+  frontmatter: true
+  # ExplicitPublish below was the only v4 filter. Do not introduce a second draft rule.
+  drafts: false
+  links:
+    markdownLinkResolution: shortest
+    lazyLoad: true
+    openLinksInNewTab: true
+    disableBrokenWikilinks: false
+  contentIndex:
+    enableSiteMap: true
+    enableRSS: true
+    rssLimit: 30
+    rssFullHtml: true
+    includeEmptyFiles: false
+  theme:
+    fontOrigin: googleFonts
+    cdnCaching: false
+    typography:
+      title: Montserrat Underline
+      header: Space Grotesk
+      body: IBM Plex Sans
+      code: JetBrains Mono
+    colors:
+      lightMode:
+        light: "#fbfaf5"
+        lightgray: "#cbd1bc"
+        gray: "#b5bda1"
+        darkgray: "#3c4030"
+        dark: "#1a1c14"
+        secondary: "#478559"
+        tertiary: "#82a68c"
+        highlight: rgba(71, 133, 89, 0.12)
+        textHighlight: "#e9eec9"
+      darkMode:
+        light: "#161b14"
+        lightgray: "#2d362a"
+        gray: "#4a5743"
+        darkgray: "#d1dcc7"
+        dark: "#ecf2e4"
+        secondary: "#7db582"
+        tertiary: "#a3c9a8"
+        highlight: rgba(125, 181, 130, 0.15)
+        textHighlight: "#3e3525"
+
+plugins:
+  - source: "@quartz-community/explicit-publish"
+    enabled: true
+  # The CMS entry and config need not be linked from a published note.
+  - source: "@phdoanh/blog-shell"
+    enabled: true
+  - source: "@quartz-community/created-modified-date"
+    enabled: true
+    order: 10
+    options:
+      defaultDateType: modified
+      priority: [frontmatter, git, filesystem]
+  # v5 requires GFM before OFM. These replacements were v4's parseArrows.
+  - source: "@quartz-community/github-flavored-markdown"
+    enabled: true
+    order: 30
+    options:
+      replacements:
+        "->": "→"
+        "-->": "⇒"
+        "=>": "⇒"
+        "==>": "⇒"
+        "<-": "←"
+        "<--": "⇐"
+        "<=": "⇐"
+        "<==": "⇐"
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    order: 40
+    options:
+      enableInHtmlEmbed: false
+      enableCheckbox: false
+      enableTweetEmbed: false
+      strictLineBreaks: true
+  - source: "@quartz-community/table-of-contents"
+    enabled: true
+    order: 50
+    layout:
+      position: right
+      priority: 30
+      display: desktop-only
+  - source: "@quartz-community/syntax-highlighting"
+    enabled: true
+    order: 60
+    options:
+      theme:
+        light: github-light
+        dark: github-dark
+  - source: "@quartz-community/description"
+    enabled: true
+    order: 70
+  - source: "@quartz-community/latex"
+    enabled: true
+    order: 80
+    options:
+      renderEngine: katex
+  - source: "@quartz-community/alias-redirects"
+    enabled: true
+    options:
+      enableCaseRedirects: true
+  - source: "@quartz-community/favicon"
+    enabled: true
+  - source: "@quartz-community/content-page"
+    enabled: true
+  - source: "@quartz-community/folder-page"
+    enabled: true
+  - source: "@quartz-community/tag-page"
+    enabled: true
+
+  # Native shell only. Unit 04 adds the site callbacks, mobile TOC and article tools.
+  - source: "@quartz-community/page-title"
+    enabled: true
+    layout:
+      position: left
+      priority: 10
+  - source: "@quartz-community/spacer"
+    enabled: true
+    layout:
+      position: left
+      priority: 20
+      display: mobile-only
+  - source: "@quartz-community/search"
+    enabled: true
+    options:
+      enablePreview: true
+      fieldPriority: [title, content, tags]
+    layout:
+      position: left
+      priority: 30
+      group: toolbar
+      groupOptions:
+        grow: true
+  - source: "@quartz-community/darkmode"
+    enabled: true
+    layout:
+      position: left
+      priority: 40
+      group: toolbar
+  - source: "@quartz-community/explorer"
+    enabled: true
+    options:
+      folderDefaultState: collapsed
+      useSavedState: true
+    layout:
+      position: left
+      priority: 50
+  - source: "@quartz-community/reader-mode"
+    enabled: true
+    layout:
+      position: header
+      priority: 40
+  - source: "@quartz-community/breadcrumbs"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 5
+      condition: not-index
+  - source: "@quartz-community/article-title"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 10
+  - source: "@quartz-community/tag-list"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 20
+  - source: "@quartz-community/content-meta"
+    enabled: true
+    options:
+      showReadingTime: true
+    layout:
+      position: beforeBody
+      priority: 30
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      links:
+        Email: mailto:phdoanh285@gmail.com
+        Community: https://www.facebook.com/techiesGarden
+        Donate: https://ko-fi.com/pgdoanh
+        Bug report: https://github.com/PhDoanh/blog/issues/new?template=bug_report.md
+        Feature request: https://github.com/PhDoanh/blog/issues/new?template=feature_request.md
+    layout:
+      position: footer
+      priority: 50
+
+layout:
+  groups:
+    toolbar:
+      priority: 30
+      direction: row
+      gap: 0.5rem
+  byPageType:
+    "404":
+      positions:
+        header: []
+        beforeBody: []
+        left: []
+        right: []
+    folder:
+      exclude: [tag-list]
+    tag:
+      exclude: [tag-list]
