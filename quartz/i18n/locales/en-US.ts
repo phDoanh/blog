@@ -25,33 +25,12 @@ export default {
       title: "Backlinks",
       noBacklinksFound: "No backlinks found",
     },
-    bookmark: {
-      title: "Plant",
-      tooltip: "Save/Remove offline",
-      addModalTitle: "Plant this article in your garden?",
-      addModalDescription: "This article will be downloaded to your device for offline reading.",
-      removeModalTitle: "Uproot this article from your garden?",
-      removeModalDescription: "This article will no longer be available offline.",
-      modalCancelButton: "Cancel",
-      modalConfirmButton: "Confirm",
-    },
-    mediaShare: {
-      title: "Share",
-      tooltip: "",
-      copyLink: "Copy Link",
-      linkCopied: "Link copied!",
-    },
-    editThisPage: {
-      title: "Edit",
-      tooltip: "",
-    },
     themeToggle: {
-      lightMode: "Day mode",
-      darkMode: "Night mode",
+      lightMode: "Light mode",
+      darkMode: "Dark mode",
     },
     readerMode: {
-      title: "Reading view",
-      tooltip: "",
+      title: "Reader mode",
     },
     explorer: {
       title: "Explorer",
@@ -62,17 +41,9 @@ export default {
     graph: {
       title: "Graph View",
     },
-    articleLinksGraph: {
-      title: "See links",
-      tooltip: "",
-    },
-    bookmarksGraph: {
-      title: "Your Garden Graph",
-      openBookmarksPage: "Open Garden",
-    },
     recentNotes: {
       title: "Recent Notes",
-      seeRemainingMore: ({ remaining }) => `See ${remaining} more ...`,
+      seeRemainingMore: ({ remaining }) => `See ${remaining} more →`,
     },
     transcludes: {
       transcludeOf: ({ targetSlug }) => `Transclude of ${targetSlug}`,
@@ -80,7 +51,7 @@ export default {
     },
     search: {
       title: "Search",
-      searchBarPlaceholder: "Search for keyword or #tag",
+      searchBarPlaceholder: "Search for something",
     },
     tableOfContents: {
       title: "Table of Contents",
@@ -95,20 +66,9 @@ export default {
       lastFewNotes: ({ count }) => `Last ${count} notes`,
     },
     error: {
-      title: "Page Not Found!",
+      title: "Not Found",
       notFound: "Either this page is private or doesn't exist.",
       home: "Return to Homepage",
-    },
-    offlineFallback: {
-      title: "Internet Disconnected!",
-      description: "Check your connection and try again. Or check your garden to read articles you've marked as plant while offline.",
-      home: "Return to Homepage",
-    },
-    bookmarks: {
-      title: "Your Garden",
-      description: "Your Garden is private and offline. Thus, feel free to read articles anytime!",
-      itemsUnderBookmarks: ({ count }) =>
-        count === 0 ? "There are no articles in your garden yet." : `${count} article(s) in your garden.`,
     },
     folderContent: {
       folder: "Folder",
