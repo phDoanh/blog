@@ -1,4 +1,9 @@
-const actions = { save: "CACHE_PAGE", remove: "REMOVE_PAGE", status: "STATUS_PAGE" }
+const actions = {
+  save: "CACHE_PAGE",
+  refresh: "CACHE_PAGE",
+  remove: "REMOVE_PAGE",
+  status: "STATUS_PAGE",
+}
 const latest = new Map<string, string>()
 
 function root() {
@@ -14,7 +19,19 @@ export async function register() {
   await navigator.serviceWorker.register(new URL("sw.js", scope), { scope: scope.href })
 }
 
-function exchange(worker: ServiceWorker, type: string, url: string, id: string, at: number) {
+// STATUS_PAGE can still certify an older copy after an unsuccessful refresh.
+export function accepted(receipt: { available: boolean; success: boolean }, fresh: boolean) {
+  return receipt.available === true && (!fresh || receipt.success === true)
+}
+
+function exchange(
+  worker: ServiceWorker,
+  type: string,
+  url: string,
+  id: string,
+  at: number,
+  fresh = false,
+) {
   return new Promise<boolean>((resolve) => {
     const channel = new MessageChannel()
     const finish = (ok: boolean) => {
@@ -25,7 +42,7 @@ function exchange(worker: ServiceWorker, type: string, url: string, id: string, 
     const timer = setTimeout(() => finish(false), type === "GARDEN_VERSION" ? 1000 : 8000)
     channel.port1.onmessage = ({ data }) => {
       const match = data?.id === id && data.url === url && data.version === 5
-      finish(match && (type === "GARDEN_VERSION" ? data.success === true : data.available === true))
+      finish(match && (type === "GARDEN_VERSION" ? data.success === true : accepted(data, fresh)))
     }
     channel.port1.onmessageerror = () => finish(false)
     try {
@@ -65,11 +82,22 @@ export async function offline(action: keyof typeof actions, slug: string): Promi
     if (action !== "status" && !(await exchange(worker, "GARDEN_VERSION", url.pathname, id, at)))
       return false
     if (!current()) return false
-    const available = await exchange(worker, actions[action], url.pathname, id, at)
+    const available = await exchange(
+      worker,
+      actions[action],
+      url.pathname,
+      id,
+      at,
+      action === "refresh",
+    )
     return current() && action !== "remove" && available
   } catch {
     return false
   } finally {
     clearTimeout(timer)
   }
+}
+
+export function refreshCopy(slug: string) {
+  return offline("refresh", slug)
 }

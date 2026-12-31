@@ -486,6 +486,49 @@ test("PL-07: failed refresh preserves a readable copy; eviction offers retry", a
   expect((await log(page)).changes).toEqual([])
 })
 
+test("Garden identifies an updated tutorial and reports failed refresh without erasing a usable copy", async ({
+  page,
+  context,
+}) => {
+  await visit(page)
+  await decide(page)
+  await expect(page.locator(status("available"))).toBeVisible()
+  const key = "quartz-reader-v1"
+  const seen = () =>
+    page.evaluate(
+      (key) => JSON.parse(localStorage.getItem(key) ?? "{}").seen?.["guides/alpha"],
+      key,
+    )
+  await expect.poll(seen).toMatch(/^[0-9a-f]{16,64}$/)
+  const original = await seen()
+  await page.goto("bookmarks")
+  await page.evaluate((key) => {
+    const old = JSON.parse(localStorage.getItem(key)!)
+    old.seen["guides/alpha"] = "0".repeat(32)
+    localStorage.setItem(key, JSON.stringify(old))
+  }, key)
+  await page.reload()
+  const row = item(page)
+  await expect(row.locator("[data-reader-updated]")).toBeVisible()
+  const refresh = row.locator("[data-reader-refresh]")
+  await expect(refresh).toBeVisible()
+  await failCopies(context, "fetch", 1)
+  await refresh.click()
+  await expect(row.locator("[data-reader-refresh-status]")).toHaveText(/failed|could not|unable/i)
+  await expect(row.locator(status("available"))).toBeVisible()
+  expect(await cached(page)).toContain("ALPHA_BODY_V1")
+  await refresh.click()
+  await expect(row.locator("[data-reader-refresh-status]")).toHaveText(
+    /refreshed|up to date|updated/i,
+  )
+  await row.locator("h3 a").click()
+  await expect.poll(seen).toBe(original)
+  await page.goto("bookmarks")
+  await expect(item(page)).toBeVisible()
+  await expect(item(page).locator("[data-reader-updated]")).toHaveCount(0)
+  expect(await saved(page)).toEqual([delta, alpha])
+})
+
 test("PL-08: v4 mixed-case and unknown identities survive repeated reads without false downloads", async ({
   page,
 }) => {

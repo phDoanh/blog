@@ -1,0 +1,144 @@
+[data-reader-next] {
+  margin: 2.5rem 0 1.5rem;
+  border-left: 3px solid var(--secondary);
+  padding: 0.25rem 1rem;
+  overflow-wrap: anywhere;
+  > span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--darkgray);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  a.internal {
+    font-size: 1.14rem;
+    font-weight: 600;
+    line-height: 1.5;
+    background: transparent;
+  }
+  p {
+    margin: 0.3rem 0 0;
+    color: var(--darkgray);
+  }
+}
+#reader-resume:not(:empty) {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+#reader-settings {
+  margin: 1rem 0;
+  border-block: 1px solid var(--lightgray);
+  padding: 0.55rem 0;
+  summary {
+    cursor: pointer;
+    color: var(--secondary);
+    font-weight: 600;
+    line-height: 2;
+  }
+  p {
+    margin: 0.5rem 0;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    min-height: 2.5rem;
+  }
+  > label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    cursor: pointer;
+  }
+  input[type="checkbox"] {
+    // Quartz outdents Markdown task markers. This is a form control.
+    margin: 0;
+    transform: none;
+    cursor: pointer;
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--secondary);
+  }
+  [data-reader-transfer] {
+    margin-top: 1rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--lightgray);
+    label {
+      margin-top: 0.5rem;
+    }
+  }
+  [data-reader-transfer]:empty::after {
+    content: "Loading Garden tools…";
+  }
+  [data-reader-preview] {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+}
+.reader-tools,
+#bookmark-list-container {
+  button:is([data-reader-refresh], .reader-tools button) {
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--secondary);
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--lightgray);
+    border-radius: 0.35rem;
+    padding: 0.45rem 0.7rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    &:hover {
+      background: var(--highlight);
+    }
+    &:disabled {
+      cursor: wait;
+      opacity: 0.7;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: 2px;
+    }
+  }
+  button[data-resume],
+  button[data-reader-merge] {
+    font-weight: 600;
+    border-color: var(--secondary);
+  }
+  input[type="file"] {
+    max-width: 100%;
+    font: inherit;
+    font-size: 0.88rem;
+    &::file-selector-button {
+      border-radius: 0.35rem;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--lightgray);
+      background: transparent;
+      color: var(--secondary);
+      font: inherit;
+      cursor: pointer;
+      min-height: 44px;
+      margin-inline-end: 0.5rem;
+    }
+  }
+  [role="status"] {
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+  [data-reader-updated] {
+    color: var(--secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  [data-reader-refresh] {
+    margin: 0.35rem 0.35rem 0.35rem 0;
+  }
+  @media (max-width: 800px) {
+    button:is([data-reader-refresh], .reader-tools button) {
+      min-height: 44px;
+    }
+  }
+}
