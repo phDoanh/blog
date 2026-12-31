@@ -230,6 +230,77 @@ async function cold(context: BrowserContext, path: string) {
   return page
 }
 
+for (const removing of [false, true]) {
+  test(`early Plant activation before first nav: ${removing ? "remove" : "add"}`, async ({
+    page,
+    isMobile,
+  }) => {
+    const seed = removing ? [delta, alpha] : [delta]
+    await page.addInitScript((keys) => {
+      localStorage.setItem("quartz-bookmarks", JSON.stringify(keys))
+    }, seed)
+    const held = Promise.withResolvers<void>()
+    const release = Promise.withResolvers<void>()
+    await page.route(
+      /\/postscript(-\w+)?\.js$/,
+      async (route) => {
+        held.resolve()
+        await release.promise
+        await route.continue()
+      },
+      { times: 1 },
+    )
+    const button = plant(page)
+    const modal = page.locator(".bookmark-modal")
+    let ready
+    try {
+      await page.goto(alpha, { waitUntil: "commit" })
+      await held.promise
+      await expect(button).toHaveAttribute("data-slug", alpha)
+      await expect(button).toBeVisible()
+      await expect(button).toBeEnabled()
+      ready = await button.evaluateHandle((el) => {
+        const probe = {
+          hits: 0,
+          nav: new Promise<void>((resolve) =>
+            document.addEventListener("nav", () => resolve(), { once: true }),
+          ),
+        }
+        el.addEventListener(
+          "click",
+          (event) => {
+            if (event.isTrusted) probe.hits++
+          },
+          true,
+        )
+        return probe
+      })
+      // Repeat while pending, but never activate a confirmation that opened immediately.
+      for (let i = 0; i < 2; i++) {
+        if (await modal.isVisible()) break
+        if (isMobile) await button.tap()
+        else await button.press("Enter")
+      }
+      expect(await ready.evaluate(({ hits }) => hits)).toBeGreaterThan(0)
+      expect(await saved(page)).toEqual(seed)
+    } finally {
+      release.resolve()
+    }
+    await ready.evaluate(({ nav }) => nav)
+    for (const normal of [false, true]) {
+      if (normal) await button.click()
+      await expect(modal).toHaveCount(1)
+      await expect(modal.locator(".bookmark-modal-title")).toHaveText(
+        removing ? "Uproot this article from your garden?" : "Plant this article in your garden?",
+      )
+      expect(await saved(page)).toEqual(seed)
+      await modal.getByRole("button", { name: "Cancel" }).click()
+      await expect(modal).toHaveCount(0)
+      expect(await saved(page)).toEqual(seed)
+    }
+  })
+}
+
 test("PL-01: cancelling does not write, signal membership or ask the worker to save", async ({
   page,
 }) => {
