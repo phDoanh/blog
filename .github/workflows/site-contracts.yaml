@@ -65,8 +65,6 @@ jobs:
         if: steps.quartz.outputs.major == '5'
         run: npm test -- --test-concurrency=2
 
-      # The v4 browser suite characterizes v4, including defects. Do not treat it
-      # as v5 parity evidence. Reader flows return with their respective ports.
       - name: Build and audit v5 publication boundaries and CMS assets
         if: steps.quartz.outputs.major == '5'
         run: |
@@ -77,8 +75,23 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all -- quartz.lock.json)"
 
       - name: Install Chromium headless shell and system dependencies
-        if: steps.quartz.outputs.major == '4'
         run: ./node_modules/.bin/playwright install --with-deps --only-shell chromium
+
+      # The two-note publication probe above is not the reader fixture.
+      # Keep the v4 characterization suite (including known defects) separate.
+      - name: Build synthetic v5 reader site without editorial content
+        if: steps.quartz.outputs.major == '5'
+        run: npm run quartz -- build -d tests/site/fixtures -o prof/reader-site
+
+      - name: Check v5 reader contracts on desktop and mobile
+        if: steps.quartz.outputs.major == '5'
+        env:
+          SITE_DIR: ${{ github.workspace }}/prof/reader-site
+        run: |
+          test -s "$SITE_DIR/guides/alpha.html"
+          test -s "$SITE_DIR/site.webmanifest"
+          ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts reader-v5.spec.mts --list
+          ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts reader-v5.spec.mts --workers=1 --timeout=90000 --reporter=list
 
       - name: Run Quartz and site contract tests
         if: steps.quartz.outputs.major == '4'
