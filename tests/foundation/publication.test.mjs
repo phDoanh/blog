@@ -64,7 +64,11 @@ test("publication probe rejects incomplete builds and leaks, even outside known 
     const path = join(output, file)
     const original = existsSync(path) && readFileSync(path)
     write(file, corrupt)
-    assert.throws(() => verify(output), (err) => err.message.includes(file), file)
+    assert.throws(
+      () => verify(output),
+      (err) => err.message.includes(file),
+      file,
+    )
     if (original) write(file, original)
     else rmSync(path)
   }
