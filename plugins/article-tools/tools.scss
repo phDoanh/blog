@@ -1,0 +1,177 @@
+.share-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.69rem;
+  transition: background-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--darkgray);
+  border-radius: 4px;
+  gap: 5px;
+}
+
+.share-button:hover {
+  background-color: var(--header-btn-bg, var(--lightgray));
+}
+
+.share-button.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.share-text {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.share-dropdown {
+  position: fixed;
+  background-color: var(--light);
+  border: none;
+  border-radius: 6px;
+  width: 150px;
+  box-shadow: 0 4px 12px var(--box-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s,
+    visibility 0s 0.3s;
+  z-index: 100;
+  margin-top: 10px;
+}
+
+.share-dropdown.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.share-option {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  color: var(--darkgray);
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: -webkit-fill-available;
+  text-align: left;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.share-option:hover {
+  background-color: var(--lightgray);
+}
+.share-option svg {
+  margin-right: 10px;
+  width: 20px;
+  height: 20px;
+}
+
+.copy-feedback {
+  pointer-events: none;
+  z-index: 101;
+  position: fixed;
+  background-color: var(--light);
+  color: var(--dark);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+  margin-bottom: 10px;
+}
+
+.copy-feedback.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.edit-page-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.69rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--darkgray);
+  gap: 5px;
+}
+
+.edit-page-btn:hover {
+  background-color: var(--header-btn-bg, var(--lightgray));
+  color: var(--darkgray);
+}
+
+.edit-text {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.contributors {
+  margin: 1rem 0;
+}
+
+.contributors-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.contributors-container .contributor {
+  display: inline-block;
+}
+
+.contributors-container .contributor img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  margin: 0;
+}
+
+.contributors-container .contributor:hover img {
+  transform: scale(1.1);
+}
+
+.contributors-container .contributor-total {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--lightgray);
+  color: var(--darkgray);
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+html[saved-theme="dark"] .contributors-container .contributor-total {
+  background-color: var(--secondary);
+  color: var(--dark);
+}
+
+.contributor-icon {
+  width: 18px;
+  height: 18px;
+}
