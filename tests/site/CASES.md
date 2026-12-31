@@ -230,11 +230,24 @@ from an unrelated crash. Keep clean and mutated reports. These are planned probe
 
 ## Replay from an integrated harness checkout
 
-Use the pinned Node runtime and installed lockfile dependencies in a disposable
-checkout with the unit 01 harness, V4 software and a fresh output directory.
-Run from the repository root. These commands describe a replay, not recorded results.
+Use the Node version in `.node-version` in a disposable checkout with the unit 01
+harness, V4 software and a fresh output directory. Run from the repository root
+in the same shell. These commands describe a replay, not recorded results.
+
+`npm ci` with dev dependencies installs the exact `playwright` devDependency
+(`1.65.1`) from `package-lock.json`, **not** the Chromium headless shell.
+Use only the project-local CLI below, never a global or auto-installing runner.
+On Linux, provision Chromium's system libraries and fonts before local replay.
+Only on an ephemeral GitHub Actions runner, use
+`./node_modules/.bin/playwright install --with-deps --only-shell chromium`
+instead of the local browser install below to install system packages too.
+If the runner, browser or prerequisites are unavailable, stop as BLOCKED.
 
 ```sh
+export TZ=UTC
+unset SITE_REF SITE_DIR SITE_PORT
+npm ci
+./node_modules/.bin/playwright install --only-shell chromium
 npm test
 node --test tests/site/server.test.mjs tests/site/audit.test.mjs
 npm run quartz -- build --verbose -d tests/site/fixtures -o public
@@ -244,20 +257,20 @@ node tests/site/server.mjs public 4173
 
 Inspect `http://127.0.0.1:4173/blog/`, then stop the manual server before browser
 execution. The config starts its own server and does not reuse a running one.
-For browser checks assume an externally preinstalled Playwright CLI on PATH,
-resolvable `playwright/test` and matching Chromium. Stop as BLOCKED if missing;
-do not use an auto-installing runner. Start with unset `SITE_REF`, `SITE_DIR` and
-`SITE_PORT`.
+Type-check the harness separately from the repository-wide check. Confirm
+discovery lists tests before running the full synthetic suite.
 
 ```sh
-playwright test --config tests/site/playwright.config.ts --list
-playwright test --config tests/site/playwright.config.ts
+./node_modules/.bin/tsc --module nodenext --target esnext --strict --skipLibCheck --types node --noUnusedLocals --noUnusedParameters --noEmit tests/site/*.mts tests/site/playwright.config.ts
+./node_modules/.bin/playwright test --config tests/site/playwright.config.ts --list
+./node_modules/.bin/playwright test --config tests/site/playwright.config.ts
 ```
 
 ## Historical probe replay
 
-Run from the integrated harness root in Bash. Set `HIST_ROOT` to a fresh disposable
-checkout of the historical code with dependencies installed and no initialized
+Run from the integrated harness root in Bash after the setup above. Use its
+locked runner and browser, not a CLI from the historical tree. Set `HIST_ROOT`
+to a fresh disposable checkout of the historical code with no initialized
 content submodule. Set `CONTENT_REPO` to a local content repository containing the
 original gitlink commit. The import at `quartz/styles/custom.scss:3` requires the
 exact CSS blob below. Stop if unavailable; never substitute styles or original notes.
@@ -265,6 +278,8 @@ exact CSS blob below. Stop if unavailable; never substitute styles or original n
 ```sh
 (
   set -euo pipefail
+  export TZ=UTC
+  unset SITE_PORT
   : "${HIST_ROOT:?absolute historical checkout path}" "${CONTENT_REPO:?local repository path}"
   test "$(git -C "$HIST_ROOT" rev-parse HEAD)" = d3db5936afe473e843d79a9e9459c8e4bd69b6f0
   content_sha=1d340ac0d5d6e6ef891859c007ebc18d81b08fe4
@@ -275,8 +290,8 @@ exact CSS blob below. Stop if unavailable; never substitute styles or original n
   git -C "$CONTENT_REPO" archive "$content_sha" -- "$css" | tar -x -C "$HIST_ROOT/content"
   test "$(git hash-object --no-filters "$HIST_ROOT/content/$css")" = e4616e684ac45fa94a737163fe024cb4303bcf40
   git archive e9b482627744b67a3e86ef36e523c1b6cee3d546 -- tests/site/fixtures | tar -x -C "$HIST_ROOT"
-  (cd "$HIST_ROOT" && npm run quartz -- build --verbose -d tests/site/fixtures -o public)
-  SITE_REF=hist SITE_DIR="$HIST_ROOT/public" playwright test --config tests/site/playwright.config.ts garden-baseline.spec.mts --grep 'Garden graph controls; See links enabled \(HIST\)$'
+  (cd "$HIST_ROOT" && npm ci && npm run quartz -- build --verbose -d tests/site/fixtures -o public)
+  SITE_REF=hist SITE_DIR="$HIST_ROOT/public" ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts garden-baseline.spec.mts --grep 'Garden graph controls; See links enabled \(HIST\)$'
 )
 ```
 
