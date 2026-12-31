@@ -21,31 +21,12 @@ export interface Translation {
     title: string
     description: string
   }
+  direction?: "ltr" | "rtl"
   components: {
     callout: CalloutTranslation
     backlinks: {
       title: string
       noBacklinksFound: string
-    }
-    bookmark?: {
-      title: string
-      tooltip: string
-      addModalTitle: string
-      addModalDescription: string
-      removeModalTitle: string
-      removeModalDescription: string
-      modalCancelButton: string
-      modalConfirmButton: string
-    }
-    mediaShare?: {
-      title: string
-      tooltip: string
-      copyLink: string
-      linkCopied: string
-    }
-    editThisPage?: {
-      title: string
-      tooltip: string
     }
     themeToggle: {
       lightMode: string
@@ -53,7 +34,6 @@ export interface Translation {
     }
     readerMode: {
       title: string
-      tooltip?: string
     }
     explorer: {
       title: string
@@ -63,14 +43,6 @@ export interface Translation {
     }
     graph: {
       title: string
-    }
-    articleLinksGraph?: {
-      title: string
-      tooltip: string
-    }
-    bookmarksGraph?: {
-      title: string
-      openBookmarksPage: string
     }
     recentNotes: {
       title: string
@@ -100,16 +72,6 @@ export interface Translation {
       title: string
       notFound: string
       home: string
-    }
-    offlineFallback?: {
-      title: string
-      description: string
-      home: string
-    }
-    bookmarks?: {
-      title: string
-      description: string
-      itemsUnderBookmarks: (variables: { count: number }) => string
     }
     folderContent: {
       folder: string

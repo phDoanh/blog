@@ -1,0 +1,368 @@
+path	base	dev	tag	fork	pr43	owner	disposition	cases	boundary
+.gitattributes	6313b56c5784	6313b56c5784	6313b56c5784	=	=	upstream	repo	-	Inherited support; no release automation import
+.github/FUNDING.yml	40b2d4a3a486	40b2d4a3a486	40b2d4a3a486	=	=	upstream	repo	-	Inherited support; no release automation import
+.github/ISSUE_TEMPLATE/bug_report.md	9ac527d4a896	9ac527d4a896	347c542d0e44	=	=	upstream	repo	-	Inherited support; no release automation import
+.github/ISSUE_TEMPLATE/feature_request.md	e766b49b80eb	e766b49b80eb	e766b49b80eb	=	=	upstream	repo	-	Inherited support; no release automation import
+.github/dependabot.yml	f73eb9666811	f73eb9666811	4357d11557d6	=	=	upstream	repo	-	Inherited support; no release automation import
+.github/workflows/build-preview.yaml	ff723a1cd70e	ff723a1cd70e	d4a1bc297021	=	=	upstream	repo	-	Inherited support; no release automation import
+.github/workflows/ci.yaml	c584fded25eb	c584fded25eb	fa63e77725c9	=	=	upstream	repo	-	Inherited support; no release automation import
+.github/workflows/deploy-preview.yaml	3a1432ac98d6	3a1432ac98d6	4ed4fc544bbd	=	=	upstream	repo	-	Inherited support; no release automation import
+.github/workflows/deploy.yaml	-	8109663fd54b	-	A	=	site	retain	-	Pages from v4 with submodules; no trigger or deployment changes
+.github/workflows/dev-to-v4.yaml	-	416a20144795	-	A	=	site	retain	-	Scheduled direct sync; leave disabled
+.github/workflows/docker-build-push.yaml	ee7efa7c100a	b48381a6f17f	699d41c8d650	M	=	mixed	retain	-	Upstream-only installer bump; no runtime port
+.github/workflows/site-contracts.yaml	-	bf51e9b1b7d9	-	A	A	site	baseline	-	PR-only v4 check; keep intact, not a v5 certification
+.github/workflows/update-submodule.yaml	-	813f603c7956	-	A	=	site	retain	-	Existing content dispatch advances dev pointer
+.gitignore	25d07db1cb14	dab66679f91d	4ce67efa25d3	M	=	site	repo	-	Preserve local tooling exclusions; account for v5 build output
+.gitmodules	-	8934096b4dfb	-	A	=	site	retain	-	Keep original content remote and path
+.node-version	aebd91c521b7	aebd91c521b7	42a1c98ac5a1	=	=	upstream	build	-	Toolchain baseline
+.npmrc	b6f27f135954	b6f27f135954	d5831dd51888	=	=	upstream	build	-	Toolchain baseline
+.prettierignore	3c0687a5268e	3c0687a5268e	3c0687a5268e	=	=	upstream	repo	-	Inherited support; no release automation import
+.prettierrc	5788b66f177d	5788b66f177d	3fdeccd6f2a7	=	=	upstream	repo	-	Inherited support; no release automation import
+.vscode/settings.json	-	d454aa6df903	-	A	=	site	repo	-	Editor settings only
+CODE_OF_CONDUCT.md	887a2c44f86e	410b6831aff0	887a2c44f86e	M	=	site	repo	-	Fork identity and contact
+Dockerfile	f8a6f2684f9c	f8a6f2684f9c	d06cabe6492b	=	=	upstream	repo	-	Inherited support; no release automation import
+LICENSE.txt	147e2ca14b0f	147e2ca14b0f	147e2ca14b0f	=	=	upstream	retain	-	Preserve upstream license
+README.md	27d6dbdb0fef	d22c9acb73c1	bcdbbf476382	M	=	site	repo	-	Blog identity, not upstream instructions
+content	-	1eca7452dba7	-	A	=	editorial	retain	EL	Mode 160000; keep reviewed gitlink including CMS inputs, not sample content
+content/.gitkeep	e69de29bb2d1	-	e69de29bb2d1	D	=	upstream	omit	-	Deleted placeholder; do not restore under gitlink
+docs/advanced/architecture.md	33da89d90b64	33da89d90b64	70c9b64576a7	=	=	upstream	reference	-	v4 docs
+docs/advanced/creating components.md	369405b077aa	369405b077aa	0b39fab9a48e	=	=	upstream	reference	-	v4 docs
+docs/advanced/index.md	482258900de6	482258900de6	9d5f7be81651	=	=	upstream	reference	-	v4 docs
+docs/advanced/making plugins.md	f5cb19901c7e	f5cb19901c7e	712b75a351dc	=	=	upstream	reference	-	v4 docs
+docs/advanced/paths.md	16f6388d114b	16f6388d114b	e42a4f3d9c7c	=	=	upstream	reference	-	v4 docs
+docs/authoring content.md	623357fc361f	623357fc361f	-	=	=	upstream	reference	-	v4 docs
+docs/build.md	6005770ddb73	6005770ddb73	-	=	=	upstream	reference	-	v4 docs
+docs/configuration.md	6e9f9fb56e03	6e9f9fb56e03	ca361aaf84fc	=	=	upstream	reference	-	v4 docs
+docs/features/Citations.md	741590b0dafa	741590b0dafa	2715060a86fa	=	=	upstream	reference	-	v4 docs
+docs/features/Docker Support.md	a31fb5b45d71	a31fb5b45d71	624412940329	=	=	upstream	reference	-	v4 docs
+docs/features/Latex.md	fdc9d277bd84	fdc9d277bd84	d952aeb7d87f	=	=	upstream	reference	-	v4 docs
+docs/features/Mermaid diagrams.md	9cc408917c13	9cc408917c13	fd59b54b333b	=	=	upstream	reference	-	v4 docs
+docs/features/Obsidian compatibility.md	e469f4866597	e469f4866597	dc6dd66058d7	=	=	upstream	reference	-	v4 docs
+docs/features/OxHugo compatibility.md	e220511467e2	e220511467e2	2d44487247af	=	=	upstream	reference	-	v4 docs
+docs/features/RSS Feed.md	4b1a1bb3efba	4b1a1bb3efba	5552a3f78303	=	=	upstream	reference	-	v4 docs
+docs/features/Roam Research compatibility.md	41ea885694d3	41ea885694d3	df8b16168174	=	=	upstream	reference	-	v4 docs
+docs/features/SPA Routing.md	3004af977b5a	3004af977b5a	84aa0e8920ba	=	=	upstream	reference	-	v4 docs
+docs/features/backlinks.md	6862720e1566	6862720e1566	bcfc77d5e1c6	=	=	upstream	reference	-	v4 docs
+docs/features/breadcrumbs.md	f3545059d613	f3545059d613	bd4ad3bd43cb	=	=	upstream	reference	-	v4 docs
+docs/features/callouts.md	4caeeb4c8048	4caeeb4c8048	19c70caccb9a	=	=	upstream	reference	-	v4 docs
+docs/features/comments.md	6e5a25ca1c73	6e5a25ca1c73	ba3eb1a08760	=	=	upstream	reference	-	v4 docs
+docs/features/darkmode.md	dff75b44d0f6	dff75b44d0f6	e7a40b983805	=	=	upstream	reference	-	v4 docs
+docs/features/explorer.md	9f06d0cef933	9f06d0cef933	a3d81599dca4	=	=	upstream	reference	-	v4 docs
+docs/features/folder and tag listings.md	3190709d3afd	3190709d3afd	7e2a48735e89	=	=	upstream	reference	-	v4 docs
+docs/features/full-text search.md	85ec03006ca1	85ec03006ca1	a400537644c7	=	=	upstream	reference	-	v4 docs
+docs/features/graph view.md	19f0862866bd	19f0862866bd	bd04e1196aca	=	=	upstream	reference	-	v4 docs
+docs/features/i18n.md	57547ddadbe4	57547ddadbe4	863e2e81f01f	=	=	upstream	reference	-	v4 docs
+docs/features/index.md	2997b3aa588b	2997b3aa588b	82d722aaa12a	=	=	upstream	reference	-	v4 docs
+docs/features/popover previews.md	066604758869	066604758869	c98d141c4395	=	=	upstream	reference	-	v4 docs
+docs/features/private pages.md	eed6d3c1a2ac	eed6d3c1a2ac	b846333cc110	=	=	upstream	reference	-	v4 docs
+docs/features/reader mode.md	d1c142916603	d1c142916603	7840a6816210	=	=	upstream	reference	-	v4 docs
+docs/features/recent notes.md	75406e5044f1	75406e5044f1	89453dfc07f4	=	=	upstream	reference	-	v4 docs
+docs/features/social images.md	d7f85b1a8f7c	d7f85b1a8f7c	a56273320e3b	=	=	upstream	reference	-	v4 docs
+docs/features/syntax highlighting.md	bf9baaeeee05	bf9baaeeee05	bfe3e6b55ffd	=	=	upstream	reference	-	v4 docs
+docs/features/table of contents.md	4ecccc9340ed	4ecccc9340ed	cafff1180034	=	=	upstream	reference	-	v4 docs
+docs/features/upcoming features.md	d45ebeda4882	d45ebeda4882	-	=	=	upstream	reference	-	v4 docs
+docs/features/wikilinks.md	ad4f2d7798e3	ad4f2d7798e3	8c003f74ea39	=	=	upstream	reference	-	v4 docs
+docs/hosting.md	eb7cc3e5a9e9	eb7cc3e5a9e9	1e98f6b710d0	=	=	upstream	reference	-	v4 docs
+docs/images/custom-social-image-preview-dark.png	60c4e85c06bf	60c4e85c06bf	60c4e85c06bf	=	=	upstream	reference	-	v4 docs
+docs/images/custom-social-image-preview-light.png	046a40708c40	046a40708c40	046a40708c40	=	=	upstream	reference	-	v4 docs
+docs/images/dns records.png	bf9f854bdd4b	bf9f854bdd4b	bf9f854bdd4b	=	=	upstream	reference	-	v4 docs
+docs/images/giscus-discussion.png	939af624fd16	939af624fd16	939af624fd16	=	=	upstream	reference	-	v4 docs
+docs/images/giscus-example.png	f59f52ba1029	f59f52ba1029	f59f52ba1029	=	=	upstream	reference	-	v4 docs
+docs/images/giscus-repo.png	bfabc5692f43	bfabc5692f43	bfabc5692f43	=	=	upstream	reference	-	v4 docs
+docs/images/giscus-results.png	b25c75158150	b25c75158150	b25c75158150	=	=	upstream	reference	-	v4 docs
+docs/images/github-init-repo-options.png	dd8893157619	dd8893157619	dd8893157619	=	=	upstream	reference	-	v4 docs
+docs/images/github-quick-setup.png	5be333f13338	5be333f13338	5be333f13338	=	=	upstream	reference	-	v4 docs
+docs/images/quartz transform pipeline.png	657f0a3abb8c	657f0a3abb8c	657f0a3abb8c	=	=	upstream	reference	-	v4 docs
+docs/images/quartz-layout-desktop.png	461d7916a1b6	461d7916a1b6	461d7916a1b6	=	=	upstream	reference	-	v4 docs
+docs/images/quartz-layout-mobile.png	ad6c09e12eef	ad6c09e12eef	ad6c09e12eef	=	=	upstream	reference	-	v4 docs
+docs/images/quartz-layout-tablet.png	6349f29758d7	6349f29758d7	6349f29758d7	=	=	upstream	reference	-	v4 docs
+docs/images/social-image-preview-dark.png	c125451664b0	c125451664b0	c125451664b0	=	=	upstream	reference	-	v4 docs
+docs/images/social-image-preview-light.png	ca0bdbc756b7	ca0bdbc756b7	ca0bdbc756b7	=	=	upstream	reference	-	v4 docs
+docs/index.md	bdd12f6dc5b5	bdd12f6dc5b5	c279cdda6d78	=	=	upstream	reference	-	v4 docs
+docs/layout-components.md	9a0b6396d067	9a0b6396d067	e413da64d536	=	=	upstream	reference	-	v4 docs
+docs/layout.md	3f73753f52a0	3f73753f52a0	65f0d3ee48cb	=	=	upstream	reference	-	v4 docs
+docs/migrating from Quartz 3.md	2fdc73155746	2fdc73155746	-	=	=	upstream	reference	-	v4 docs
+docs/philosophy.md	af5510aac5da	af5510aac5da	5eea400781c0	=	=	upstream	reference	-	v4 docs
+docs/plugins/AliasRedirects.md	8c0365377008	8c0365377008	d7572cc2dfac	=	=	upstream	reference	-	v4 docs
+docs/plugins/Assets.md	47589b2c3fa8	47589b2c3fa8	6e1682526b4d	=	=	upstream	reference	-	v4 docs
+docs/plugins/CNAME.md	bc12b5acc49a	bc12b5acc49a	de4275f5a0eb	=	=	upstream	reference	-	v4 docs
+docs/plugins/Citations.md	b1a63a037edd	b1a63a037edd	ae5d6aa8b783	=	=	upstream	reference	-	v4 docs
+docs/plugins/ComponentResources.md	6e8c82ef8008	6e8c82ef8008	fe020e42630c	=	=	upstream	reference	-	v4 docs
+docs/plugins/ContentIndex.md	037f723bf2b0	037f723bf2b0	6911b909f4f6	=	=	upstream	reference	-	v4 docs
+docs/plugins/ContentPage.md	bd33e4ee10fb	bd33e4ee10fb	c79268c0ed54	=	=	upstream	reference	-	v4 docs
+docs/plugins/CrawlLinks.md	47b7bdd77613	47b7bdd77613	c8130ac32654	=	=	upstream	reference	-	v4 docs
+docs/plugins/CreatedModifiedDate.md	2d1eaeec1c1f	2d1eaeec1c1f	a129f7b83408	=	=	upstream	reference	-	v4 docs
+docs/plugins/CustomOgImages.md	4b5bf039146c	4b5bf039146c	452d64634950	=	=	upstream	reference	-	v4 docs
+docs/plugins/Description.md	af1c8b7c26bd	af1c8b7c26bd	c7ed264d30c1	=	=	upstream	reference	-	v4 docs
+docs/plugins/ExplicitPublish.md	2fd929b92e41	2fd929b92e41	7a7bf83b9930	=	=	upstream	reference	-	v4 docs
+docs/plugins/Favicon.md	a6d4d4e1b77a	a6d4d4e1b77a	c3aa497cc16b	=	=	upstream	reference	-	v4 docs
+docs/plugins/FolderPage.md	45cfa1574818	45cfa1574818	bc2d7f476807	=	=	upstream	reference	-	v4 docs
+docs/plugins/Frontmatter.md	9dfe533786d7	9dfe533786d7	d10f94cb2972	=	=	upstream	reference	-	v4 docs
+docs/plugins/GitHubFlavoredMarkdown.md	41fab6b23cb2	41fab6b23cb2	61e970bfc7a6	=	=	upstream	reference	-	v4 docs
+docs/plugins/HardLineBreaks.md	e24f7e129717	e24f7e129717	de2afe378d20	=	=	upstream	reference	-	v4 docs
+docs/plugins/Latex.md	9ef37ff5d32c	9ef37ff5d32c	efe8480ff8d7	=	=	upstream	reference	-	v4 docs
+docs/plugins/NotFoundPage.md	b67994329257	b67994329257	e8e833204e41	=	=	upstream	reference	-	v4 docs
+docs/plugins/ObsidianFlavoredMarkdown.md	277c7720bef9	277c7720bef9	aaa251ccf5f7	=	=	upstream	reference	-	v4 docs
+docs/plugins/OxHugoFlavoredMarkdown.md	5c2afeea6a40	5c2afeea6a40	5b340b5439fc	=	=	upstream	reference	-	v4 docs
+docs/plugins/RemoveDrafts.md	07fb4d0e4705	07fb4d0e4705	5e61379cc4a2	=	=	upstream	reference	-	v4 docs
+docs/plugins/RoamFlavoredMarkdown.md	9d89477a2396	9d89477a2396	4f920622949e	=	=	upstream	reference	-	v4 docs
+docs/plugins/Static.md	80bf5a1586ae	80bf5a1586ae	f6154d705b35	=	=	upstream	reference	-	v4 docs
+docs/plugins/SyntaxHighlighting.md	6fb67dba0946	6fb67dba0946	4c1f1240a5b7	=	=	upstream	reference	-	v4 docs
+docs/plugins/TableOfContents.md	0e9e4ea73f47	0e9e4ea73f47	39324372eebf	=	=	upstream	reference	-	v4 docs
+docs/plugins/TagPage.md	9556363fe095	9556363fe095	7b00e092fc65	=	=	upstream	reference	-	v4 docs
+docs/plugins/index.md	298ff164cf8b	298ff164cf8b	5d12a3be65ef	=	=	upstream	reference	-	v4 docs
+docs/setting up your GitHub repository.md	2a753e834509	2a753e834509	-	=	=	upstream	reference	-	v4 docs
+docs/showcase.md	20fc3253b0e1	20fc3253b0e1	82a406edaa82	=	=	upstream	reference	-	v4 docs
+docs/tags/component.md	57592e8cd1d1	57592e8cd1d1	57592e8cd1d1	=	=	upstream	reference	-	v4 docs
+docs/tags/plugin.md	298ff164cf8b	298ff164cf8b	-	=	=	upstream	reference	-	v4 docs
+docs/upgrading.md	a3a82754a5b5	a3a82754a5b5	-	=	=	upstream	reference	-	v4 docs
+eslint.config.ts	-	cc5f6b058340	-	A	=	site	repo	-	Lint policy, not Quartz runtime; review tooling compatibility
+globals.d.ts	6cf30f8a1e96	6cf30f8a1e96	c1a0ecd8e159	=	=	upstream	build	-	Toolchain baseline
+index.d.ts	9011ee38f2f0	9011ee38f2f0	544f464a7881	=	=	upstream	build	-	Toolchain baseline
+package-lock.json	8bd2ac45c5f6	28adfebe02e2	fadbf0786513	M	M	generated	build	-	Resolve v5 dependencies with site tooling and pinned browser tests; no manual port
+package.json	ba07693d5652	4f66c4ae331a	7173ba8cec5e	M	M	mixed	build	-	Release dependency baseline plus review of ESLint tooling and exact Playwright 1.65.1
+quartz.config.ts	b3db3d60d242	6979541d3204	-	M	=	site	03+04+05	EL,AR,MO,RH,GO	Explicit publication, ignores, identity, tracking off and date order; rendering, theme, feeds, OG, tables and offline require review
+quartz.layout.ts	970a5be34d34	3c2f45a57562	-	M	=	site	04+05+06	PA,NA,DA,AT,GO,GR	Responsive slots, conditions, sidebar filters, Giscus, footer, Plant and both graph placements
+quartz/bootstrap-cli.mjs	8b0b9268f111	8b0b9268f111	a22914981c67	=	=	upstream	engine	-	v4 engine
+quartz/bootstrap-worker.mjs	c4c4949b96bd	c4c4949b96bd	315ccc87a792	=	=	upstream	engine	-	v4 engine
+quartz/build.ts	d9f5efcd719f	d9f5efcd719f	f277d585268f	=	=	upstream	engine	-	v4 engine
+quartz/cfg.ts	b5de75dd70fd	a0ea9391e8f4	b0bd8e8f5b34	M	=	mixed	04+05	DA,MO,GO	App title and description; hide explorable and all resources-hub tags
+quartz/cli/args.js	d2408e94b5cd	d2408e94b5cd	8b8a3f094935	=	=	upstream	engine	-	v4 engine
+quartz/cli/constants.js	f4a9ce52b366	f4a9ce52b366	83c702af966a	=	=	upstream	engine	-	v4 engine
+quartz/cli/handlers.js	9b68aede5a63	9b68aede5a63	65960bf5c030	=	=	upstream	engine	-	v4 engine
+quartz/cli/helpers.js	1bc58adbdd26	1bc58adbdd26	75334c74859a	=	=	upstream	engine	-	v4 engine
+quartz/components/ArticleLinksGraph.tsx	-	2ea6aac743c7	-	A	=	site	06	GR	Dormant See links overlay, trigger, close and one-hop options
+quartz/components/ArticleTitle.tsx	318aeb24eeb4	318aeb24eeb4	-	=	=	upstream	engine	-	v4 engine
+quartz/components/BackToTop.tsx	-	218b2569a70f	-	A	=	site	04	DA	Progress, scroll action and lifecycle
+quartz/components/Backlinks.tsx	0d34457f3a8d	0d34457f3a8d	-	=	=	upstream	engine	-	v4 engine
+quartz/components/Body.tsx	96b6278831c8	96b6278831c8	d396f4d5dca6	=	=	upstream	engine	-	v4 engine
+quartz/components/Bookmark.tsx	-	0b9210220c1f	-	A	=	site	05	GO,PL	Plant button and stable article identity
+quartz/components/BookmarksGraph.tsx	-	b689e895ebc4	-	A	=	site	05+06	GO,GR	Saved graph options and Open Garden link even without graphics
+quartz/components/Breadcrumbs.tsx	5144a314d507	5144a314d507	-	=	=	upstream	engine	-	v4 engine
+quartz/components/Comments.tsx	a7315214f35c	c94f9b510cc9	-	M	=	mixed	04	PA	Retain comment-box anchor; prove Giscus URL key, repo, category and themes
+quartz/components/ConditionalRender.tsx	74a4db07f0b6	74a4db07f0b6	74a4db07f0b6	=	=	upstream	engine	-	v4 engine
+quartz/components/ContentMeta.tsx	e378bcceed39	362665e51db8	-	M	=	mixed	04	AR,AT	Last updated and author lead-in alongside reading time
+quartz/components/Darkmode.tsx	afc23d75827e	afc23d75827e	-	=	=	upstream	engine	-	v4 engine
+quartz/components/Date.tsx	0a92cc4c3c4f	0a92cc4c3c4f	096cdc69bbb9	=	=	upstream	engine	-	v4 engine
+quartz/components/DesktopOnly.tsx	ee80137befeb	ee80137befeb	b163eb9d5d42	=	=	upstream	engine	-	v4 engine
+quartz/components/EditThisPage.tsx	-	2f5118018b66	-	A	=	site	04	AT	Source-path CMS collection and entry routing, casing and suffixes
+quartz/components/Explorer.tsx	56784f132106	526583be9974	-	M	=	mixed	04	NA,DA	Accessible controls and list IDs; ignore compiler annotation
+quartz/components/Flex.tsx	70d214965449	70d214965449	70d214965449	=	=	upstream	engine	-	v4 engine
+quartz/components/Footer.tsx	cff28cbb9d6f	0e300b3a5041	-	M	=	mixed	04	DA	Site links and Quartz attribution in protected new tabs
+quartz/components/GitHubContributors.tsx	-	e39eef098a5f	-	A	=	site	04	AT	Source-file history, blame URLs and viewport caps
+quartz/components/Graph.tsx	907372e93753	87b84ec07712	-	M	=	upstream	native	-	Compiler directive only; unrelated to both custom graphs
+quartz/components/Head.tsx	23183ca8c238	d3fa001d94e4	84233543c9ec	M	=	mixed	native+04+05	MO,GO	Use native canonical where applicable; reconcile JSON-LD, author, tags, locale, robots, base-url, icons, web app, manifest and font CSS
+quartz/components/Header.tsx	eba17ae09ae9	eba17ae09ae9	eba17ae09ae9	=	=	upstream	engine	-	v4 engine
+quartz/components/Link.tsx	-	f95422a0c763	-	A	=	site	omit	-	Dormant, no layout registration; intentionally excluded
+quartz/components/MediaShare.tsx	-	9069ceb692d8	-	A	=	site	04	AT	Current URL and share payload, menu choices
+quartz/components/MobileOnly.tsx	29958cf0ccb3	29958cf0ccb3	2c108358e913	=	=	upstream	engine	-	v4 engine
+quartz/components/OverflowList.tsx	2cd1a75ba1a2	2cd1a75ba1a2	-	=	=	upstream	engine	-	v4 engine
+quartz/components/PageList.tsx	7bf23829c30f	76c6a3b04253	e582c2d38539	M	=	mixed	04	DA	Suppress reserved and special-page tags in list entries
+quartz/components/PageTitle.tsx	53ee8240adcd	a06450ca9397	-	M	=	mixed	04	DA	Spacing, no-wrap, clipping and ellipsis
+quartz/components/ReaderMode.tsx	4b3165e6e990	8c8d7fd2e310	-	M	=	mixed	04	DA	Icon, label and tooltip; ignore compiler annotation
+quartz/components/RecentNotes.tsx	2c32feadf2df	12778dcff00a	-	M	=	mixed	04	NA	Two-argument filter with current page, remaining-count link to sibling folder
+quartz/components/Search.tsx	4c6664ae846f	4c6664ae846f	-	=	=	upstream	engine	-	v4 engine
+quartz/components/Spacer.tsx	5288752f7dc7	5288752f7dc7	5288752f7dc7	=	=	upstream	engine	-	v4 engine
+quartz/components/TableOfContents.tsx	f3dc9050f44b	ed1bcc7a241b	-	M	=	upstream	native	-	Compiler directive only; responsive placement belongs to layout
+quartz/components/TagList.tsx	c73ed392a770	6e236699abe9	-	M	=	mixed	04	DA	Hide explorable and all resources-hub tags in article chips
+quartz/components/index.ts	cece8e614c6a	0eecbbaa85fb	1d95b3605139	M	=	mixed	04+05+06	DA,AT,GO,GR	Replace component exports with site plugin registrations
+quartz/components/pages/404.tsx	63da2c88afd5	65b287952aeb	5a40223f31af	M	=	mixed	04	MO	Localized fallback and prefix-correct home link
+quartz/components/pages/BookmarksContent.tsx	-	583d49ec36fe	-	A	=	site	05	GO	Garden count and list containers
+quartz/components/pages/Content.tsx	e21aad7ecb3f	e21aad7ecb3f	-	=	=	upstream	engine	-	v4 engine
+quartz/components/pages/FolderContent.tsx	afd4f5d7e78d	afd4f5d7e78d	-	=	=	upstream	engine	-	v4 engine
+quartz/components/pages/OfflineFallback.tsx	-	969fd72948c5	-	A	=	site	05	GO	Offline message and navigation distinct from genuine 404
+quartz/components/pages/TagContent.tsx	a1df6e140faa	a1df6e140faa	-	=	=	upstream	engine	-	v4 engine
+quartz/components/renderPage.tsx	e43189dc7974	5ff5e02c5fe8	865da524d21c	M	=	mixed	04+05	DA,GO	Desktop Dappled Light markup and online/offline status events; status is not cache proof
+quartz/components/scripts/articleLinksGraph.inline.ts	-	c3cae9ff3c2b	-	A	=	derivative	06	GR	Separate one-hop data, tag filtering, dialog interactions, theme, teardown and stale render protection
+quartz/components/scripts/bookmark.inline.ts	-	8cc0fcffee78	-	A	=	site	05	GO,PL	Confirmation, storage, bookmarkchange and worker messages; repair prefix, acknowledgment, retry and failure handling
+quartz/components/scripts/bookmarksContent.inline.ts	-	615353a33504	-	A	=	site	05	GO,PL,MO	Garden index lookup, saved count, date/title order, tag visibility, previews and cross-tab refresh
+quartz/components/scripts/bookmarksGraph.inline.ts	-	59be13633b96	-	A	=	derivative	05+06	GO,PL,GR	Saved-only nodes including isolates, visited state, navigation, theme, independent mount and cleanup
+quartz/components/scripts/callout.inline.ts	242ce514ed9b	242ce514ed9b	-	=	=	upstream	engine	-	v4 engine
+quartz/components/scripts/checkbox.inline.ts	50ab0425a619	50ab0425a619	-	=	=	upstream	engine	-	v4 engine
+quartz/components/scripts/clipboard.inline.ts	e16c11299ba3	e16c11299ba3	-	=	=	upstream	engine	-	v4 engine
+quartz/components/scripts/comments.inline.ts	2b876bf6b9fc	2b876bf6b9fc	-	=	=	upstream	engine	-	v4 engine
+quartz/components/scripts/darkmode.inline.ts	d8dfee964f12	4708a5c6a4e3	-	M	=	mixed	04	DA	Theme animation-ready class
+quartz/components/scripts/explorer.inline.ts	9c8341169295	9c8341169295	-	=	=	upstream	engine	-	v4 engine
+quartz/components/scripts/githubContributors.inline.ts	-	4950cd75a18c	-	A	=	site	04	AT	Initial and SPA requests, distinct authors, stale responses, desktop 5 and mobile 20
+quartz/components/scripts/graph.inline.ts	9c8ec608ae21	9c8ec608ae21	-	=	=	upstream	engine	-	v4 engine
+quartz/components/scripts/mediaShare.inline.ts	-	68fdeaecd093	-	A	=	site	04	AT	Share URLs, clipboard feedback, resize and SPA teardown
+quartz/components/scripts/mermaid.inline.ts	19ef24db1470	19ef24db1470	-	=	=	upstream	engine	-	v4 engine
+quartz/components/scripts/popover.inline.ts	989af7ee82c3	79a195e54012	8f343bc9fa36	M	=	mixed	native+05	NA,GO	Verify native render event for dynamic Garden links instead of v4 setup-popover; prevent duplicate listeners
+quartz/components/scripts/readermode.inline.ts	09f6a5f323c0	b6fda4b9876f	-	M	=	mixed	04	DA	Active class and restored state across navigation
+quartz/components/scripts/search.inline.ts	27f74ecb8961	27f74ecb8961	-	=	=	upstream	engine	-	v4 engine
+quartz/components/scripts/spa.inline.ts	22fcd72b4240	4541928414d8	3861f7c4a3c4	M	=	upstream	native	-	Type narrowing, const and unused catch cleanup only
+quartz/components/scripts/toc.inline.ts	4148fa235958	4148fa235958	-	=	=	upstream	engine	-	v4 engine
+quartz/components/scripts/util.ts	f717901045c5	f717901045c5	9a0f042ea2c6	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/articleLinksGraph.scss	-	e2e0e757cb76	-	A	=	site	06	GR	Overlay and trigger presentation
+quartz/components/styles/backlinks.scss	478e118d2308	478e118d2308	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/bookmark.scss	-	38fab24a0eb4	-	A	=	site	05	GO,PL	Plant, modal and active states
+quartz/components/styles/bookmarksGraph.scss	-	3fc79bc9a68a	-	A	=	site	05+06	GO,GR	Saved graph and Open Garden styling
+quartz/components/styles/breadcrumbs.scss	789808baf68a	789808baf68a	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/clipboard.scss	196b8945c700	196b8945c700	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/contentMeta.scss	2da2d6a6378e	2da2d6a6378e	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/darkmode.scss	b328743d4203	b328743d4203	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/explorer.scss	8d9410044f5a	8d9410044f5a	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/footer.scss	9c8dbf8c1622	9c8dbf8c1622	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/githubContributors.scss	-	b33b44abd0f9	-	A	=	site	04	AT	Contributor and avatar layout
+quartz/components/styles/graph.scss	cb1b7b464bb7	cb1b7b464bb7	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/legacyToc.scss	3513e9ffdd4a	3513e9ffdd4a	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/listPage.scss	e86c39dcb90a	e86c39dcb90a	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/mediaShare.scss	-	b808975b45dd	-	A	=	site	04	AT	Share trigger and menu styling
+quartz/components/styles/mermaid.inline.scss	f25448da5a1a	f25448da5a1a	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/popover.scss	70e1dd6d2c75	70e1dd6d2c75	70e1dd6d2c75	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/readermode.scss	79332c3b68d9	7740c38c97bb	-	M	=	mixed	04	DA	Reading view label, hover and active styles
+quartz/components/styles/recentNotes.scss	726767198be1	726767198be1	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/search.scss	1712ca674fec	1712ca674fec	-	=	=	upstream	engine	-	v4 engine
+quartz/components/styles/toc.scss	6a7723bdc56b	6a7723bdc56b	-	=	=	upstream	engine	-	v4 engine
+quartz/components/types.ts	a07601a456e5	a07601a456e5	2289c5615027	=	=	upstream	engine	-	v4 engine
+quartz/i18n/index.ts	975326d1a202	975326d1a202	49d7438d6d39	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/ar-SA.ts	a1979def9d49	a1979def9d49	9c5c8adeff46	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/ca-ES.ts	1483d9c57eea	1483d9c57eea	1483d9c57eea	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/cs-CZ.ts	87f19964ff21	87f19964ff21	87f19964ff21	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/de-DE.ts	85a7353a8b67	85a7353a8b67	19eb4f2ac9bd	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/definition.ts	ee1649abcde7	44d4c5ff7740	f22538fca336	M	=	mixed	04+05+06	DA,AT,GO,GR	Local string contracts for tools, Garden, offline and graph controls
+quartz/i18n/locales/en-GB.ts	80e52bf3c1f8	80e52bf3c1f8	80e52bf3c1f8	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/en-US.ts	e1111e9ab179	42d7bc96288c	e1111e9ab179	M	=	mixed	04+05+06	NA,DA,AT,MO,GO,PL,GR	Day/night, reading, search, recent, 404, tools and graphs; replace unconditional offline promises
+quartz/i18n/locales/es-ES.ts	b7e425e81085	b7e425e81085	b7e425e81085	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/fa-IR.ts	0300174f3727	0300174f3727	ccb996fa93a0	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/fi-FI.ts	19e102a31e73	19e102a31e73	19e102a31e73	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/fr-FR.ts	f6df309a65e5	f6df309a65e5	2e498b5feb42	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/hu-HU.ts	2a4f07727bae	2a4f07727bae	2a4f07727bae	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/id-ID.ts	813e2bb57e0d	813e2bb57e0d	813e2bb57e0d	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/it-IT.ts	be25bb6409bc	be25bb6409bc	0be7d70d39b9	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/ja-JP.ts	3c30124d716a	3c30124d716a	3c30124d716a	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/ko-KR.ts	1bca096b213c	1bca096b213c	1bca096b213c	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/lt-LT.ts	690960c35e61	690960c35e61	690960c35e61	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/nb-NO.ts	0e415221e969	0e415221e969	0e415221e969	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/nl-NL.ts	8ab3b0722b79	8ab3b0722b79	8ab3b0722b79	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/pl-PL.ts	11033e30fcff	11033e30fcff	544219ab2633	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/pt-BR.ts	e431d8ed5779	e431d8ed5779	e431d8ed5779	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/ro-RO.ts	007d90169fd2	007d90169fd2	007d90169fd2	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/ru-RU.ts	5534d140c754	5534d140c754	5534d140c754	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/th-TH.ts	073013196bce	073013196bce	073013196bce	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/tr-TR.ts	9c2d6d4ad0fe	9c2d6d4ad0fe	9c2d6d4ad0fe	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/uk-UA.ts	ac2a24850d65	ac2a24850d65	ac2a24850d65	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/vi-VN.ts	26a58a50e263	81fa0b354822	43eda8797f92	M	=	mixed	04	NA,MO	Explorer, recent, search, TOC, RSS and 404 copy
+quartz/i18n/locales/zh-CN.ts	09951bbb31ff	09951bbb31ff	09951bbb31ff	=	=	upstream	engine	-	v4 engine
+quartz/i18n/locales/zh-TW.ts	4e784c06d7eb	4e784c06d7eb	4e784c06d7eb	=	=	upstream	engine	-	v4 engine
+quartz/plugins/emitters/404.tsx	04a006dd1860	9ba07dc7a7ad	-	M	=	mixed	04	MO	Minimal 404 shell with shared head and footer only
+quartz/plugins/emitters/aliases.ts	9cb9bd576ce0	9cb9bd576ce0	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/emitters/assets.ts	d0da66ace043	d0da66ace043	105fe9ceb981	=	=	upstream	engine	-	v4 engine
+quartz/plugins/emitters/bookmarksPage.tsx	-	fc571bdde745	-	A	=	site	05	GO	Synthetic bookmarks route and layout
+quartz/plugins/emitters/cname.ts	0209d9ac71c5	0209d9ac71c5	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/emitters/componentResources.ts	5fdc5c27b6cf	cc457012d86a	5c6aa3289f50	M	=	mixed	05	GO	Prefix-safe worker registration and scope on direct nested entry; ignore compiler directives
+quartz/plugins/emitters/contentIndex.tsx	01d2e0034e58	bf1273ad6599	-	M	=	mixed	native+04+05	MO,GO	Native real ISO dates for Garden; verify missing dates and feed order
+quartz/plugins/emitters/contentPage.tsx	c3410ecc35d4	c3410ecc35d4	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/emitters/favicon.ts	b05f9309dbe4	b05f9309dbe4	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/emitters/folderPage.tsx	f9b181dff7ab	f9b181dff7ab	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/emitters/helpers.ts	6218178a496f	6218178a496f	94eed99a52dc	=	=	upstream	engine	-	v4 engine
+quartz/plugins/emitters/index.ts	d2de2ed1ed1f	c5e7a2b18c69	b71ffdc56561	M	=	mixed	05	GO	Replace bookmarks and offline exports with local plugin entries
+quartz/plugins/emitters/offline.tsx	-	0f9b37334e2d	-	A	=	site	05	GO,PL,MO	Root manifest, offline route, worker, Workbox, cache keys, eviction, navigation and rollback
+quartz/plugins/emitters/ogImage.tsx	813d9348c2ad	813d9348c2ad	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/emitters/static.ts	0b452908305c	0b452908305c	0b452908305c	=	=	upstream	engine	-	v4 engine
+quartz/plugins/emitters/tagPage.tsx	5f238932dcb8	5f238932dcb8	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/filters/draft.ts	e8f1d4eea423	e8f1d4eea423	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/filters/explicit.ts	e2558e82769e	e2558e82769e	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/filters/index.ts	d937143424b2	d937143424b2	336ce12bb910	=	=	upstream	engine	-	v4 engine
+quartz/plugins/index.ts	c41157c2bd57	c41157c2bd57	bcda26223831	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/citations.ts	dcac41b2ea50	dcac41b2ea50	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/commentMarker.ts	-	c2e07567b2bb	-	A	=	site	04	RH	Both marker variants, wrapper-safe table discovery, options, sorting, filters, pagination and native fallback
+quartz/plugins/transformers/description.ts	3f8519b32175	3f8519b32175	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/frontmatter.ts	1103900c56cd	1103900c56cd	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/gfm.ts	eec26f7b9b63	eec26f7b9b63	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/index.ts	8e2cd844fec2	c6355afab4ac	336ce12bb910	M	=	mixed	04	RH	Register local marker transformer without patching core
+quartz/plugins/transformers/lastmod.ts	32a89cc23b60	32a89cc23b60	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/latex.ts	40939d5e987d	40939d5e987d	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/linebreaks.ts	a8a066fc1952	a8a066fc1952	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/links.ts	3e8dbdede5ba	3e8dbdede5ba	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/ofm.ts	42428ae7cb8e	42428ae7cb8e	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/oxhugofm.ts	0612c7a9d9b4	0612c7a9d9b4	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/roam.ts	b6df67a8f3f8	b6df67a8f3f8	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/syntax.ts	5d3aae0d8d10	5d3aae0d8d10	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/transformers/toc.ts	791547b6a264	791547b6a264	-	=	=	upstream	engine	-	v4 engine
+quartz/plugins/types.ts	2a7c16c5d0c3	2a7c16c5d0c3	c587fdc905d2	=	=	upstream	engine	-	v4 engine
+quartz/plugins/vfile.ts	8c5cf6aa6071	8c5cf6aa6071	8c5cf6aa6071	=	=	upstream	engine	-	v4 engine
+quartz/processors/emit.ts	78702959c808	78702959c808	5703dd55f1c2	=	=	upstream	engine	-	v4 engine
+quartz/processors/filter.ts	b269fb31344a	b269fb31344a	1e1f87f6747f	=	=	upstream	engine	-	v4 engine
+quartz/processors/parse.ts	1099cd99b6cf	1099cd99b6cf	5bcfb75b8c5e	=	=	upstream	engine	-	v4 engine
+quartz/static/apple-touch-icon.png	-	cbb3a81064a9	-	A	=	site	asset+04	MO	Preserve bytes; verify served identity and usage
+quartz/static/favicon-96x96.png	-	d756368a6629	-	A	=	site	asset+04	MO	Preserve bytes; verify served identity and usage
+quartz/static/favicon.ico	-	7364dd7e6477	-	A	=	site	asset+04	MO	Preserve bytes; verify served identity and usage
+quartz/static/favicon.svg	-	fbd92567fdd4	-	A	=	site	asset+04	MO	Preserve bytes; verify served identity and usage
+quartz/static/fonts/font-style.css	-	665ccdf63536	-	A	=	site	asset+04	DA	Preserve bytes; verify served identity and usage
+quartz/static/fonts/subset-GrapeNuts-Regular.woff	-	59635c9e8c8a	-	A	=	vendor	asset+04	DA	Preserve vendored bytes; no internal tuning
+quartz/static/fonts/subset-GrapeNuts-Regular.woff2	-	1a35c219bdd6	-	A	=	vendor	asset+04	DA	Preserve vendored bytes; no internal tuning
+quartz/static/giscus/dark.css	e98088f4d54c	45e02e76843c	e98088f4d54c	M	=	site	asset+04	PA	Preserve bytes; verify served identity and usage
+quartz/static/giscus/light.css	84b58c0a7487	765b3b13c763	84b58c0a7487	M	=	site	asset+04	PA	Preserve bytes; verify served identity and usage
+quartz/static/icon.png	b6656a7a819c	f26cb365239e	b6656a7a819c	M	=	site	asset+04	MO	Preserve bytes; verify served identity and usage
+quartz/static/leaves.webp	-	ef685e92c74f	-	A	=	site	asset+04	DA	Preserve bytes; verify served identity and usage
+quartz/static/og-image.png	f1321455b370	ab48b3139d73	620b290d86da	M	=	site	asset+04	MO	Preserve bytes; verify served identity and usage
+quartz/static/robots.txt	-	79f5b358b1de	-	A	=	site	asset+04	MO	Review crawl policy and emitted location
+quartz/static/screenshot-desktop.png	-	ca212388943e	-	A	=	site	asset+05	MO,GO	Preserve bytes; verify served identity and usage
+quartz/static/screenshot-mobile.png	-	3d4aa0d52ffe	-	A	=	site	asset+05	MO,GO	Preserve bytes; verify served identity and usage
+quartz/static/site.webmanifest	-	4672904d363c	-	A	=	site	asset+05	MO,GO	Static copy, not the active root manifest
+quartz/static/tabulator-quartz.css	-	bd92938d36e7	-	A	=	site	asset+04	RH	Preserve bytes; verify served identity and usage
+quartz/static/tabulator.min.css	-	474c2c1c8e35	-	A	=	vendor	asset+04	RH	Preserve vendored bytes; no internal tuning
+quartz/static/tabulator.min.js	-	da324ce5d810	-	A	=	vendor	asset+04	RH	Preserve vendored bytes; no internal tuning
+quartz/static/web-app-manifest-192x192.png	-	8e17d4f24559	-	A	=	site	asset+05	MO,GO	Preserve bytes; verify served identity and usage
+quartz/static/web-app-manifest-512x512.png	-	a4a73944a07f	-	A	=	site	asset+05	MO,GO	Preserve bytes; verify served identity and usage
+quartz/styles/base.scss	b7037fa1c19d	b7037fa1c19d	9f6a99fb4d5b	=	=	upstream	engine	-	v4 engine
+quartz/styles/callouts.scss	02921aed162e	02921aed162e	4d807c24f214	=	=	upstream	engine	-	v4 engine
+quartz/styles/custom.scss	b0c09dcb9d60	15336cd2659d	cdec5340689c	M	=	site	style+04	DA,AR,NA	Retain theme, levels, GenAI, callouts, audio, handwriting, scrollbars, TOC, mobile and Dappled Light; remove duplicate base import
+quartz/styles/syntax.scss	ba205632ad7e	ba205632ad7e	ba205632ad7e	=	=	upstream	engine	-	v4 engine
+quartz/styles/variables.scss	f61adfcdd533	f61adfcdd533	f3eccb87480a	=	=	upstream	engine	-	v4 engine
+quartz/util/clone.ts	37318e22e76f	37318e22e76f	37318e22e76f	=	=	upstream	engine	-	v4 engine
+quartz/util/ctx.ts	80115ec279b2	80115ec279b2	9458991316f5	=	=	upstream	engine	-	v4 engine
+quartz/util/emoji.ts	4d3434f60c6d	4d3434f60c6d	39f045cb6c4a	=	=	upstream	engine	-	v4 engine
+quartz/util/emojimap.json	2e4e1a585090	2e4e1a585090	a9a8e3977f42	=	=	upstream	engine	-	v4 engine
+quartz/util/escape.ts	ac59cc74df25	ac59cc74df25	ec63e165972e	=	=	upstream	engine	-	v4 engine
+quartz/util/fileTrie.test.ts	c747f349f23d	c747f349f23d	adb93bf4dfd9	=	=	upstream	engine	-	v4 engine
+quartz/util/fileTrie.ts	9e6706f4a743	9e6706f4a743	1b4affec4644	=	=	upstream	engine	-	v4 engine
+quartz/util/glob.ts	7a711600745a	7a711600745a	50c885f31315	=	=	upstream	engine	-	v4 engine
+quartz/util/jsx.tsx	b525423488cb	b525423488cb	d403f18db243	=	=	upstream	engine	-	v4 engine
+quartz/util/lang.ts	6fb046996da2	6fb046996da2	78c0083c0c6d	=	=	upstream	engine	-	v4 engine
+quartz/util/log.ts	cfd8c3f893d5	cfd8c3f893d5	cfd8c3f893d5	=	=	upstream	engine	-	v4 engine
+quartz/util/og.tsx	2afd606273e1	2afd606273e1	-	=	=	upstream	engine	-	v4 engine
+quartz/util/path.test.ts	e85f1d0adf32	e85f1d0adf32	b824beb78ff9	=	=	upstream	engine	-	v4 engine
+quartz/util/path.ts	b95770159027	b95770159027	a840dbe57254	=	=	upstream	engine	-	v4 engine
+quartz/util/perf.ts	61041098214b	61041098214b	61041098214b	=	=	upstream	engine	-	v4 engine
+quartz/util/random.ts	df1802211041	df1802211041	df1802211041	=	=	upstream	engine	-	v4 engine
+quartz/util/resources.tsx	d95333e8ce7c	d95333e8ce7c	ceba96267c03	=	=	upstream	engine	-	v4 engine
+quartz/util/sourcemap.ts	d3b9cf738c1c	d3b9cf738c1c	d3b9cf738c1c	=	=	upstream	engine	-	v4 engine
+quartz/util/theme.ts	ff4453b9f33d	ff4453b9f33d	fbceb8cada7e	=	=	upstream	engine	-	v4 engine
+quartz/util/trace.ts	9cdc2eeffb19	9cdc2eeffb19	60bc927e1e7a	=	=	upstream	engine	-	v4 engine
+quartz/worker.ts	f4cf4c600a78	f4cf4c600a78	85554574b2c7	=	=	upstream	engine	-	v4 engine
+tests/site/CASES.md	-	784d56d5c57e	-	A	A	site	baseline	-	Preserve acceptance inventory and v4 known-fail ledger
+tests/site/audit.mjs	-	875b2c96b64f	-	A	A	site	baseline	EL,MO	Publication and route audit
+tests/site/audit.test.mjs	-	18ed3d6b925f	-	A	A	site	baseline	EL,MO	Negative audit controls
+tests/site/browser.mts	-	944b07a3b7fe	-	A	A	site	baseline	-	Browser harness helpers
+tests/site/fixtures/Case/Legacy-Note.md	-	d36dbde2e1ea	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/admin/config.yml	-	5191fed03abd	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/admin/index.htm	-	58d1da0d5674	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/best-practices/git-rebase-force-push.vi.md	-	9814f23b10df	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/guides/alpha.md	-	ae8effbeb7ed	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/guides/beta.md	-	b8d961439338	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/guides/index.md	-	07322aacc816	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/guides/lesson-01.md	-	fda558c81f93	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/guides/lesson-02.md	-	4a147536f802	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/guides/lesson-03.md	-	4f9c0550dbd6	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/guides/lesson-04.md	-	4bf57427248c	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/guides/lesson-05.md	-	2ff9db67811c	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/guides/lesson-06.md	-	93d64c3b1aac	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/guides/lesson-07.md	-	51e067aae19a	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/index.md	-	05201afbed27	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/notes/delta.md	-	a3a6ae2b2c7f	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/notes/gamma.md	-	d83585d7e7f7	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/notes/unflagged.md	-	f9a36e3ea9ac	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/notes/withheld.md	-	b4efe4f26ece	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/private/attachment.txt	-	d50946a91717	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/resources-hub.md	-	e97034a3f2f3	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/tags/systems.md	-	51a60afb820b	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/fixtures/templates/ignored.md	-	0776ccd2e710	-	A	A	site	baseline	-	Synthetic fixture only; never publish
+tests/site/garden-baseline.spec.mts	-	d3fd1a1b9a47	-	A	A	site	baseline	GO,GR	v4 observations, not the desired offline or graph contract
+tests/site/playwright.config.ts	-	0c0817da8fe9	-	A	A	site	baseline	-	Browser discovery and local environment
+tests/site/reader.spec.mts	-	e4d10ef792aa	-	A	A	site	baseline	PA,AR,NA,DA,AT,RH,MO	Reader checks; compare before adapting assertions
+tests/site/server.mjs	-	36bc44308a58	-	A	A	site	baseline	-	Local prefixed route server
+tests/site/server.test.mjs	-	05ce40cb842e	-	A	A	site	baseline	-	Route server controls
+tsconfig.json	637d09605727	637d09605727	7492eaf4ac00	=	=	upstream	build	-	Toolchain baseline
+wmo.sh	-	f5b647b1dbf5	-	A	=	site	repo	-	Standalone media conversion, outside the build

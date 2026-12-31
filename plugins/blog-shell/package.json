@@ -1,0 +1,16 @@
+{
+  "name": "@phdoanh/blog-shell",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "quartz": {
+    "name": "blog-shell",
+    "category": "emitter",
+    "quartzVersion": "5.6.0"
+  }
+}
