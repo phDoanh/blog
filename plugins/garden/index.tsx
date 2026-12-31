@@ -66,6 +66,31 @@ const Garden: QuartzComponent = ({ cfg }) => (
         disconnecting.
       </p>
     </article>
+    <details id="reader-settings" class="reader-tools" hidden>
+      <summary>Reading preferences &amp; Garden backup</summary>
+      <label>
+        <input type="checkbox" data-reader-enabled="" /> Remember reading positions and changes to
+        saved articles
+      </label>
+      <p>
+        Stored in this browser only. Pause anytime or clear reading data without removing saved
+        articles.
+      </p>
+      <button type="button" data-reader-clear="">
+        Clear reading data
+      </button>
+      <div hidden data-reader-ask="">
+        <p>Clear all reading positions and update markers on this device?</p>
+        <button type="button" data-reader-keep="">
+          Cancel
+        </button>{" "}
+        <button type="button" data-reader-confirm="">
+          Clear positions and markers
+        </button>
+      </div>
+      <div data-reader-feedback="" role="status" />
+      <div data-reader-transfer="" />
+    </details>
     <div class="page-listing">
       <p id="bookmark-count" aria-live="polite" />
       <div id="bookmark-list-container" lang={cfg.locale} />

@@ -1,0 +1,25 @@
+# Working on phDoanh/blog
+
+This is a Quartz site for sustained technical reading. Help readers finish, learn and return, not maximize time spent. [Release #50](https://github.com/phDoanh/blog/pull/50) moved production to Quartz 5.6.0. The branch named `v4` is still the **production target**, not an engine version.
+
+## Start and ship
+
+1. Check the working tree, fetch `origin/dev` and `origin/v4`, then create a new branch from `origin/dev`. Use isolated worktrees for parallel changes. Ask the owner about consequential ambiguities with concrete options, a recommendation and the trade-off.
+2. Record the software SHA and `git rev-parse HEAD:content`. Match the submodule to that gitlink, not the latest editorial tip. The existing path is content/main dispatch → dev gitlink → reviewed promotion → Pages. Do not introduce a release ledger or re-enable scheduled sync.
+3. Prove the behavior with a failing test first. Report scope, actual checks, unsuccessful trials, remaining gaps and rollback in the session and PR. Keep private drafts, reader records, credentials and local artifacts out of Git and PRs.
+4. Submit a feature PR to `dev`. Promotion requires a separate reviewed release branch cut from the accepted dev revision into `v4`. The owner merges. Never push directly, force-push, auto-merge or trigger deployment yourself. Check the merged tree, gitlink and [Pages job](.github/workflows/deploy.yaml) before claiming production success. Roll back software and compatible content through a corrective PR; check for withdrawn material first.
+
+## Find the right boundary
+
+- **Engine upgrades:** consult [ownership notes](migration/v4-ownership.md) and the [path register](migration/v4-ownership.tsv) before replacing inherited files. Keep engine imports distinct from site changes. Prefer local `plugins/` registered in `quartz.ts`. Do not optimize Quartz core, community packages or vendored Tabulator.
+- **Publication:** `quartz.config.yaml` and [publication tests](tests/foundation/publication.mjs) govern explicit publish and ignored paths. Check HTML, index, sitemap, RSS and copied assets. Keep analytics off. Preserve original filename, case and language suffix for Edit and contributors. Check aliases, fragments, case-only tag redirects, feed GUIDs and strict Giscus identity.
+- **SPA:** scope listeners and pending work to the active page; use cleanup and ignore stale completions. Check Back/Forward, deep links, keyboard and touch. Keep Garden and See links separate; closing the article graph must not remove the visible Garden. Load tables only on marked pages and preserve the plain table fallback.
+- **Garden and offline:** preserve `quartz-bookmarks`, legacy spellings, unmatched saves and `graph-visited`. Plant may receive a click before nav; retain one intent, never bypass confirmation. A bookmark is not a download receipt. Use the configured base path (production `/blog/`), verify the active worker and correct body in a fresh disconnected tab. Retry must not toggle membership. A failed refresh can leave a readable older copy. Never require clearing storage to migrate.
+- **Reader features:** see [reader code](plugins/reader/) and [browser contracts](tests/site/reader-learning.spec.mts). Resume only on request. Recommend one explained, published, same-language article or none; valid `next` or `prerequisite` slugs outrank automatic choices. Exclude translations and generic difficulty tags alone. Track meaningful body revisions, not build dates. Keep `quartz-reader-v1` optional and clearable. Preview versioned imports, preserve local conflicts and unknown records, and never export caches, auth or browsing history. No accounts, tracking backend or automatic sync.
+
+## Verify before review
+
+Use [Site contracts](.github/workflows/site-contracts.yaml) as the executable reference for pinned Node/npm, clean installs, plugin checks, both TypeScript checks, publication fixtures and Playwright. Run `npm test -- --test-concurrency=2` and build with `npm run quartz -- build`. For browser work, build the frozen v4 and current v5 fixtures separately, set absolute `V4_DIR` and `SITE_DIR`, and run the v5 spec list from CI. [Case inventory](tests/site/CASES.md) describes history, not current passes.
+
+- **Performance claims:** compare identical inputs, cold/warm desktop and mobile, current and 250-note sets. Use 1,000 notes for stress. Screen 5 pairs, confirm 20, extend ambiguous results to 50. Require the lower 95% bound to beat both 3% and measured noise; report P75 latency, P25 FPS and regressions. Inconclusive is not a win. Stop only after budgets pass and two distinct conclusive no-gain experiments. Do not silently relax limits.
+- **Known traps:** rejected Garden sizing and early Tabulator loading are not fixes. SwiftShader is not a physical GPU. Rapid SPA navigation during search indexing showed temporary growth and extra input listeners, not proof of a permanent leak. CMS fast discard restored cancelled text in a synthetic sandbox; handling was deferred, not fixed. Use synthetic data, never production, to investigate.

@@ -74,6 +74,7 @@ document.addEventListener("nav", ({ detail }) => {
     })
     if (!dialog) {
       document.addEventListener("bookmarkchange", () => draw(true), { signal })
+      document.addEventListener("readerimport", () => draw(true), { signal })
       window.addEventListener(
         "storage",
         ({ key }) => {
