@@ -118,7 +118,7 @@ jobs:
         if: steps.quartz.outputs.major == '5'
         run: npm run quartz -- build -d tests/site/fixtures -o prof/reader-site
 
-      - name: Check v5 reader, Garden and v4 crossover contracts on desktop and mobile
+      - name: Check v5 reader, Garden, graphs and v4 crossover contracts on desktop and mobile
         if: steps.quartz.outputs.major == '5'
         env:
           V4_DIR: ${{ runner.temp }}/v4-reference/public
@@ -131,7 +131,7 @@ jobs:
             done
           done
           node tests/site/v5-output.mjs "$V4_DIR" "$SITE_DIR"
-          specs=(reader-v5.spec.mts plant.spec.ts crossover.spec.mts)
+          specs=(reader-v5.spec.mts plant.spec.ts graphs.spec.ts crossover.spec.mts)
           for spec in "${specs[@]}"; do
             test -s "tests/site/$spec"
           done
