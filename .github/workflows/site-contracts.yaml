@@ -24,38 +24,96 @@ jobs:
         with:
           node-version-file: .node-version
 
+      # Check the PR merge tree, not the target branch name (v4 is a release branch).
+      - name: Select the Quartz contract
+        id: quartz
+        shell: bash
+        run: |
+          major=$(node -p "require('./package.json').version.split('.')[0]")
+          case "$major" in
+            4|5) echo "major=$major" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unsupported Quartz version" >&2; exit 1 ;;
+          esac
+
+      - name: Pin the v5 npm CLI for this runner
+        if: steps.quartz.outputs.major == '5'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" --no-save --no-package-lock --ignore-scripts --no-audit --no-fund npm@10.9.2
+          echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
+
       - run: npm ci
 
+      - name: Check the v5 runtime, local plugin and lint tooling
+        if: steps.quartz.outputs.major == '5'
+        run: |
+          test "$(node -v)" = "$(cat .node-version)"
+          test "$(npm -v)" = 10.9.2
+          npm ci --prefix tools/lint --no-audit --no-fund
+          npm run lint -- eslint.config.mjs tools/lint/eslint.config.mjs
+          npm run quartz -- plugin install
+          npm run quartz -- plugin doctor
+
+      - name: Check v5 application and site test types
+        if: steps.quartz.outputs.major == '5'
+        run: |
+          ./node_modules/.bin/tsc --noEmit --pretty false
+          ./node_modules/.bin/tsc --ignoreConfig --module nodenext --target esnext --strict --skipLibCheck \
+            --types node --noUnusedLocals --noUnusedParameters --noEmit \
+            tests/site/*.mts tests/site/playwright.config.ts
+
+      - name: Run v5 engine and site tests
+        if: steps.quartz.outputs.major == '5'
+        run: npm test -- --test-concurrency=2
+
+      # The v4 browser suite characterizes v4, including defects. Do not treat it
+      # as v5 parity evidence. Reader flows return with their respective ports.
+      - name: Build and audit v5 publication boundaries and CMS assets
+        if: steps.quartz.outputs.major == '5'
+        run: |
+          node tests/foundation/publication.mjs prepare _eligible
+          npm run quartz -- build -d _eligible -o public
+          node tests/foundation/publication.mjs verify public
+          git diff --exit-code HEAD -- tools/lint/package-lock.json
+          test -z "$(git status --porcelain --untracked-files=all -- quartz.lock.json)"
+
       - name: Install Chromium headless shell and system dependencies
+        if: steps.quartz.outputs.major == '4'
         run: ./node_modules/.bin/playwright install --with-deps --only-shell chromium
 
       - name: Run Quartz and site contract tests
+        if: steps.quartz.outputs.major == '4'
         run: |
           test -f tests/site/server.test.mjs
           test -f tests/site/audit.test.mjs
           npm test
 
       - name: Build synthetic v4 site without editorial content
+        if: steps.quartz.outputs.major == '4'
         run: npm run quartz -- build --verbose -d tests/site/fixtures -o public
 
       - name: Audit synthetic output
+        if: steps.quartz.outputs.major == '4'
         run: |
           node tests/site/audit.mjs public --fixtures
           AUDIT_FIXTURE_OUTPUT=public node --test tests/site/audit.test.mjs
 
       - name: Check browser test types
+        if: steps.quartz.outputs.major == '4'
         run: >-
           ./node_modules/.bin/tsc --module nodenext --target esnext --strict --skipLibCheck
           --types node --noUnusedLocals --noUnusedParameters --noEmit
           tests/site/*.mts tests/site/playwright.config.ts
 
       - name: Discover browser contracts
+        if: steps.quartz.outputs.major == '4'
         run: ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts --list
 
       - name: Run browser contracts against synthetic output
+        if: steps.quartz.outputs.major == '4'
         run: ./node_modules/.bin/playwright test --config tests/site/playwright.config.ts
 
       - name: Check application types
+        if: steps.quartz.outputs.major == '4'
         shell: bash
         run: |
           # Only the single diagnostic reproduced on both frozen v4 references is inherited.
